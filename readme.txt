@@ -482,7 +482,7 @@ See: [EarthAsylum Consulting EULA](https://eacDoojigger.earthasylum.com/end-user
 +	Replaced `wp_kses()` when rendering help sidebar links.
 +	New `eacDoojigger_add_menu_page_icon` filter to override default icon (dashicons-admin-plugins|earthasylum/cogwheel).
 +	New `eacDoojigger_add_menu_page_name` filter to override default name (plugin header title).
-+	Changed this menu page name (Doojigger) and icon (Earthasylum/cogwheel).
++	Changed this menu page name (Doojigger) and icon (earthasylum/cogwheel).
 +	Added `filter_text_field()` to sanitize and un-slash input variables.
 +	Use `filter_var()` rather than `filter_input` for $_SERVER variables.
 +	Use `filter_text_field()` as default filter for server/request input.

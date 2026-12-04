@@ -82,7 +82,9 @@ trait eacDoojigger_admin_traits
 					{
 						$pluginMeta['Sponsor'] =
 						'<a href="https://github.com/sponsors/EarthAsylum" target="_blank">'.
-						'<span class="dashicons dashicons-heart" style="color:#c00;font-size:13px;line-height:1.5"></span>Sponsor</a>';
+						$this->dash_to_svg(
+							'<span class="dashicons dashicons-heart" style="color:#c00;font-size:13px;line-height:1.5">'
+						).'</span>Sponsor</a>';
 					}
 					return $pluginMeta;
 				},20,4
