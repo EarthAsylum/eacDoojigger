@@ -10,7 +10,7 @@ namespace EarthAsylumConsulting\Traits;
  * @package		{eac}Doojigger\Traits
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
- * @version		26.1025.1
+ * @version		26.1201.1
  * @link		https://eacDoojigger.earthasylum.com/
  * @see 		https://eacDoojigger.earthasylum.com/contextual-help/
  * @used-by		abstract_backend.class.php
@@ -95,7 +95,7 @@ trait plugin_help
 
 		if (!empty($this->plugin_help_sidebar))
 		{
-			$screen->set_help_sidebar( wp_kses_post( wpautop(implode("\n",$this->plugin_help_sidebar),false) ) );
+			$screen->set_help_sidebar( wpautop(implode("\n",$this->plugin_help_sidebar),false) );
 		}
 
 		\add_action('admin_footer', 	array($this,'plugin_help_render_fields'),100);
@@ -357,13 +357,15 @@ trait plugin_help
 	{
 		if ($tooltip)
 		{
-			$tooltip = esc_attr__( $tooltip, $this->PLUGIN_TEXTDOMAIN );
+			$tooltip = esc_attr( $tooltip );
 		}
 
 		$content = sprintf( '<p><a href="%1$s" data-tooltip="%2$s" title="%2$s" target="_blank">%3$s</a></p>',
 			esc_url( $link ),
 			$tooltip,
-			__(  $this->formatPluginHelp($title), $this->PLUGIN_TEXTDOMAIN )
+			$this->formatPluginHelp(
+				preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $title )
+			)
 		);
 
 		$this->plugin_help_sidebar[] = $content;
@@ -393,9 +395,7 @@ trait plugin_help
 	 */
 	private function _plugin_help_title(string $title): string
 	{
-		return esc_attr__(
-					ucwords(str_replace('_',' ',$title)),
-				$this->PLUGIN_TEXTDOMAIN);
+		return esc_attr( ucwords(str_replace('_',' ',$title)) );
 	}
 
 
@@ -410,10 +410,9 @@ trait plugin_help
 		return implode("\n",array_map(
 					function ( $content )
 					{
-						return __(
-							$this->formatPluginHelp(
+						return $this->formatPluginHelp(
 								preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $content ),
-							),$this->PLUGIN_TEXTDOMAIN);
+						);
 					},
 					is_array( $content ) ? $content : [ $content ]
 		));

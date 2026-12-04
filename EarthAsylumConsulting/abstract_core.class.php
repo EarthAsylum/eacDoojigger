@@ -1,6 +1,8 @@
 <?php
 namespace EarthAsylumConsulting;
 
+use EarthAsylumConsulting\Helpers\ipUtil;
+
 /**
  * {eac}Doojigger for WordPress - Plugin core methods, hooks, and settings.
  *
@@ -10,7 +12,7 @@ namespace EarthAsylumConsulting;
  * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1113.1
+ * @version		26.1203.1
  * @link		https://eacDoojigger.earthasylum.com/
  * @see			https://eacDoojigger.earthasylum.com/phpdoc/
  * @used-by		\EarthAsylumConsulting\abstract_frontend
@@ -304,7 +306,7 @@ abstract class abstract_core
 		//	if (! $wasCalled)
 		//	{
 		//		trigger_error(
-		//			sprintf(__('The %1$s() method in %2$s must call the parent method - parent::%1$s()',$this->PLUGIN_TEXTDOMAIN),
+		//			sprintf(__('The %1$s() method in %2$s must call the parent method - parent::%1$s()','eacDoojigger'),
 		//				$method,$this->className),
 		//			E_USER_ERROR);
 		//	}
@@ -517,7 +519,6 @@ abstract class abstract_core
 			HOUR_IN_SECONDS * 12
 		);
 		$this->pluginData['RequestTime'] 		= WP_START_TIMESTAMP;
-		$this->PLUGIN_TEXTDOMAIN = $this->pluginData['TextDomain'] ?? $this->className;
 	}
 
 
@@ -558,8 +559,8 @@ abstract class abstract_core
      *      'RequiresEAC'   => 'Requires EAC',           The minimum required eacDoojigger version.
      *      'RequiresWC'    => 'WC requires at least',   The lowest WooCommerce version that the plugin will work on.
      *      'Author'        => 'Author',                 The name of the plugin author.
-     *      'AuthorURI'     => 'Author URI',             The authorâ€™s website or profile on another website, such as WordPress.org.
-     *      'License'       => 'License',                The short name (slug) of the pluginâ€™s license (e.g. GPLv2).
+     *      'AuthorURI'     => 'Author URI',             The authorÕs website or profile on another website, such as WordPress.org.
+     *      'License'       => 'License',                The short name (slug) of the pluginÕs license (e.g. GPLv2).
      *      'LicenseURI'    => 'License URI',            A link to the full text of the license (e.g. https://www.gnu.org/licenses/gpl-2.0.html).
      *      'TextDomain'    => 'Text Domain',            The gettext text domain of the plugin.
      *      'DomainPath'    => 'Domain Path',            The domain path lets WordPress know where to find the translations.
@@ -1137,6 +1138,62 @@ abstract class abstract_core
 		if (is_null($allowed_tags))
 		{
 			$allowed_tags = wp_kses_allowed_html('post');
+			$allowed_tags['svg']		= [
+				'class'				=> true,
+				'style'				=> true,
+				'aria-hidden'		=> true,
+				'aria-label'		=> true,
+				'aria-labelledby'	=> true,
+				'focusable'			=> true,
+				'role'				=> true,
+				'xmlns'				=> true,
+				'width'				=> true,
+				'height'			=> true,
+				'viewbox'			=> true, // Must be lowercase!
+				'stroke'			=> true,
+				'stroke-width'		=> true,
+				'stroke-linecap'  	=> true,
+				'stroke-linejoin' 	=> true,
+			];
+			$allowed_tags['g']			= [
+				'fill'      		=> true,
+				'transform' 		=> true,
+			];
+			$allowed_tags['path']  		= [
+				'fill'      		=> true,
+				'fill-rule' 		=> true,
+				'd'         		=> true,
+				'transform' 		=> true,
+				'clip-rule'       	=> true,
+				'stroke'          	=> true,
+				'stroke-width'    	=> true,
+				'stroke-linecap'  	=> true,
+				'stroke-linejoin' 	=> true,
+			];
+			$allowed_tags['polygon'] 	= [
+				'fill'      		=> true,
+				'fill-rule' 		=> true,
+				'points'    		=> true,
+				'transform' 		=> true,
+				'focusable' 		=> true,
+			];
+			$allowed_tags['circle']  	= [
+				'cx'     			=> true,
+				'cy'    			=> true,
+				'r'      			=> true,
+				'fill'   			=> true,
+				'stroke' 			=> true,
+			];
+			$allowed_tags['rect']		= [
+				'x'  				=> true,
+				'y' 				=> true,
+				'width' 			=> true,
+				'height' 			=> true,
+				'rx' 				=> true,
+				'ry'     			=> true,
+				'fill'   			=> true,
+				'stroke' 			=> true,
+			];
 			$allowed_tags['datalist']	= _wp_add_global_attributes(true);
 			$allowed_tags['option']		= _wp_add_global_attributes(['name'=>true,'value'=>true,'label'=>true]);
 			$allowed_tags['input']		= _wp_add_global_attributes(['name'=>true,'value'=>true,'type'=>true]);
@@ -1230,8 +1287,8 @@ abstract class abstract_core
 		}
 
 		$message = sprintf("%s (%s)",
-			 __($message ?: 'Sorry, your request could not be processed', $this->PLUGIN_TEXTDOMAIN ),
-			 strtolower(__(get_status_header_desc($status), $this->PLUGIN_TEXTDOMAIN))
+			 $message ?: __('Sorry, your request could not be processed', 'eacDoojigger'),
+			 strtolower(get_status_header_desc($status))
 		);
 
 		if ($logMsg)
@@ -1747,13 +1804,13 @@ abstract class abstract_core
 
 		if ($linkURL = $this->getSettingsURL($plugin,$tab))
 		{
-			if (empty($name))  $name = 'Settings';
-			if (empty($title)) $title = '%1$s Settings';
+			if (empty($name))  $name =  __( 'Settings', 'eacDoojigger' );
+			if (empty($title)) $title =  __( '%1$s Settings', 'eacDoojigger' );
 			return sprintf(
 					'<a href="%1$s" data-tooltip title="%2$s">%3$s</a>',
 					$linkURL,
-					esc_attr( sprintf( __( "{$title}", $this->PLUGIN_TEXTDOMAIN ), $pluginId,$tab ) ),
-					esc_attr( sprintf( __( "{$name}",  $this->PLUGIN_TEXTDOMAIN ), $pluginId,$tab ) ),
+					esc_attr( sprintf( "{$title}", $pluginId, $tab ) ),
+					esc_attr( sprintf( "{$name}", $pluginId, $tab ) ),
 			);
 		}
 		return '';
@@ -1805,13 +1862,13 @@ abstract class abstract_core
 
 		if ($linkURL = $this->getDocumentationURL($plugin,$permalink))
 		{
-			if (empty($name))  $name = 'Docs';
-			if (empty($title)) $title = '%1$s Documentation';
+			if (empty($name))  $name = __( 'Docs', 'eacDoojigger' );
+			if (empty($title)) $title = __( '%1$s Documentation', 'eacDoojigger' );
 			return sprintf(
 					'<a href="%1$s" data-tooltip title="%2$s" target="_blank">%3$s</a>',
 					$linkURL,
-					esc_attr( sprintf( __( "{$title}", $this->PLUGIN_TEXTDOMAIN ), $pluginId,$permalink ) ),
-					sprintf( __( "{$name}", $this->PLUGIN_TEXTDOMAIN ), $pluginId,$permalink ),
+					esc_attr( sprintf( "{$title}", $pluginId, $permalink ) ),
+					sprintf( "{$name}", $pluginId, $permalink ),
 			);
 		}
 		return '';
@@ -1879,13 +1936,13 @@ abstract class abstract_core
 
 		if ($linkURL = $this->getSupportURL($plugin,$slug))
 		{
-			if (empty($name))  $name = 'Support';
-			if (empty($title)) $title = '%1$s Support';
+			if (empty($name))  $name = __( 'Support', 'eacDoojigger' );
+			if (empty($title)) $title = __( '%1$s Support', 'eacDoojigger' );
 			return sprintf(
 					'<a href="%1$s" data-tooltip title="%2$s" target="_blank">%3$s</a>',
 					$linkURL,
-					esc_attr( sprintf( __( "{$title}", $this->PLUGIN_TEXTDOMAIN ), $pluginId,$slug ) ),
-					sprintf( __( "{$name}", $this->PLUGIN_TEXTDOMAIN ), $pluginId,$slug ),
+					esc_attr( sprintf( "{$title}", $pluginId, $slug ) ),
+					sprintf( "{$name}", $pluginId, $slug ),
 			);
 		}
 		return '';
@@ -2051,7 +2108,7 @@ abstract class abstract_core
 	 */
 	public function isIpInList(string $ipAddress, array $ipList): bool
 	{
-		return !empty($ipList) && \EarthAsylumConsulting\Helpers\ipUtil::checkIp($ipAddress, $ipList);
+		return !empty($ipList) && ipUtil::checkIp($ipAddress, $ipList);
 	}
 
 
@@ -2066,7 +2123,7 @@ abstract class abstract_core
 
 		if ($remote_ip) return $remote_ip;
 
-		$remote_ip = \EarthAsylumConsulting\Helpers\ipUtil::getRemoteIP();
+		$remote_ip = ipUtil::getRemoteIP();
 
 		/**
 		 * filter {classname}_set_visitor_ip get the visitor's IP address
@@ -2234,7 +2291,7 @@ abstract class abstract_core
 			$this->set_cookie($cookieName, $value, "{$days} Days", [/* default options */],
 				[
 					'category' => 'preferences',
-					'function' => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
+					'function' => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', 'eacDoojigger' )
 				]
 			);
 		}
@@ -2750,7 +2807,9 @@ abstract class abstract_core
 	 */
 	public function varCookie( string $name, $filter = FILTER_CALLBACK, $options = null )
 	{
+		// use cookie trait unless specific filter
 		if (func_num_args() == 1) return $this->get_cookie($name);
+
 		$filter = $this->getFilterCallback($filter,$options);
 		return filter_input(INPUT_COOKIE, $name, ...$filter);
 	}
@@ -2863,9 +2922,13 @@ abstract class abstract_core
 	{
 		$filter = $this->getFilterCallback($filter,$options);
 		$name = strtoupper(str_replace('-','_',$name));
-		if ( $result = filter_input(INPUT_SERVER, $name, ...$filter) ) return $result;
+		if (isset($_SERVER[$name])) {
+			return filter_var($_SERVER[$name], ...$filter);
+		}
 		$httpname = 'HTTP_'.$name;
-		if ( $result = filter_input(INPUT_SERVER, $httpname, ...$filter) ) return $result;
+		if (isset($_SERVER[$httpname])) {
+			return filter_var($_SERVER[$httpname], ...$filter);
+		}
 		if ( $result = filter_input(INPUT_ENV, $name, ...$filter) ) return $result;
 		return null;
 	}
@@ -2925,6 +2988,19 @@ abstract class abstract_core
 
 
 	/**
+	 * default filter callback
+	 *
+	 * @example $data = $this->filter_text_field($variable);
+	 *
+	 * @param	scalar|array	$input the value to be filtered
+	 */
+	public function filter_text_field( $input )
+	{
+		return sanitize_text_field( wp_unslash( $input ) );
+	}
+
+
+	/**
 	 * to parse the PHP filter name and options
 	 *
 	 * @param	int|callable		$filter the filter to use
@@ -2938,9 +3014,9 @@ abstract class abstract_core
 		if ($filter == FILTER_CALLBACK)
 		{
 			if (empty($options)) {
-				$options = ['options' => 'sanitize_text_field'];
+				$options = [ 'options' => [$this,'filter_text_field'] ];
 			} else if (is_callable($options)) {
-				$options = ['options' => $options];
+				$options = [ 'options' => $options ];
 			}
 		}
 		// i.e. $this->sanitize('something', 'my_sanitizer');
@@ -3196,11 +3272,11 @@ abstract class abstract_core
 			if (is_array($optionGroup))
 			{
 				return [
-					esc_attr__(ucwords(str_replace(['-','_'],' ',$this->sanitize($optionGroup[0]))),$this->PLUGIN_TEXTDOMAIN),
-					esc_attr__(ucwords(str_replace(['-','_'],' ',$this->sanitize($optionGroup[1]))),$this->PLUGIN_TEXTDOMAIN),
+					esc_attr(ucwords(str_replace(['-','_'],' ',$this->sanitize($optionGroup[0])))),
+					esc_attr(ucwords(str_replace(['-','_'],' ',$this->sanitize($optionGroup[1])))),
 				];
 			}
-			return esc_attr__(ucwords(str_replace(['-','_'],' ',$this->sanitize($optionGroup))),$this->PLUGIN_TEXTDOMAIN);
+			return esc_attr(ucwords(str_replace(['-','_'],' ',$this->sanitize($optionGroup))));
 		}
 	}
 

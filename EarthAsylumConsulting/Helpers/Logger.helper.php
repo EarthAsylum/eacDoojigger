@@ -37,7 +37,7 @@ use Psr\Log\InvalidArgumentException;
  * PSR-3 compatible Logger called from eacDoojigger logging functions
  *
  * @category	WordPress Plugin
- * @package		{eac}Doojigger\Helpers
+ * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2024 EarthAsylum Consulting <www.EarthAsylum.com>
  * @version		24.0830.1

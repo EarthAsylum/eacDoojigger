@@ -8,8 +8,8 @@ defined( 'ABSPATH' ) or exit;
  * @category 	WordPress Plugin
  * @package 	{eac}Doojigger\Utilities\{eac}DoojiggerAutoloader
  * @author 		Kevin Burkholder <KBurkholder@EarthAsylum.com>
- * @copyright 	Copyright 2024 EarthAsylum Consulting <www.EarthAsylum.com>
- * @version 	25.0603.1
+ * @copyright 	Copyright 2026 EarthAsylum Consulting <www.EarthAsylum.com>
+ * @version 	26.1203.1
  */
 
 /*
@@ -26,14 +26,16 @@ if ( ! defined( 'FS_CHMOD_FILE' ) ) {
 	define( 'FS_CHMOD_FILE', ( fileperms( ABSPATH . 'index.php' ) & 0777 | 0644 ) );
 }
 
-// common functions
+// should be defined in eacDoojiggerAutoloader.php mu-plugin
+if (! defined('EACDOOJIGGER_HOME') ) define( 'EACDOOJIGGER_HOME', __DIR__ );
+
+// Load KeyValue if not already loaded (as mu plugin)
 if (! class_exists('\EarthAsylumConsulting\eacKeyValue')) {
 	require_once __NAMESPACE__.'/Helpers/eacKeyValue.php';
 }
-require_once __NAMESPACE__.'/Helpers/functions.php';
 
-// should be defined in eacDoojiggerAutoloader.php mu-plugin
-if (! defined('EACDOOJIGGER_HOME') ) define( 'EACDOOJIGGER_HOME', __DIR__ );
+// common utility functions
+require_once __NAMESPACE__.'/Utilities/eacDoojiggerFunctions.php';
 
 // ftp credentials used by file system utility
 require_once __NAMESPACE__.'/Utilities/eacDoojigger_ftp_credentials.class.php';
@@ -46,6 +48,7 @@ eacDoojiggerPluginUpdater::setPluginUpdates();
 // autoloader for this (and additional) namespaces
 require_once __NAMESPACE__.'/Utilities/eacDoojiggerAutoloader.class.php';
 eacDoojiggerAutoloader::setAutoLoader();
+
 // autoload PSR specific to PHP version (PHPv7=PSR-3v1, PHPv8=PSR-3v3)
 eacDoojiggerAutoloader::addNamespace('Psr\Log',
 	__DIR__.'/'.__NAMESPACE__.'/Helpers/vendor/Psr/Log/PHPv'.PHP_MAJOR_VERSION

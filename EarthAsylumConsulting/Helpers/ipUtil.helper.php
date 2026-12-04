@@ -8,10 +8,10 @@ namespace EarthAsylumConsulting\Helpers;
  * 		Cloudflare https://github.com/cloudflare/Cloudflare-WordPress/
  * 		Symphony https://github.com/symfony/http-foundation/blob/7.1/IpUtils.php
  *
- * @example $remote_ip = \EarthAsylumConsulting\Helpers\ipUtil::getRemoteIP();
- * @example \EarthAsylumConsulting\Helpers\ipUtil::checkIp($remote_ip,$listOfIPs);
+ * @example $remote_ip = \EarthAsylumConsulting\ipUtil::getRemoteIP();
+ * @example \EarthAsylumConsulting\ipUtil::checkIp($remote_ip,$listOfIPs);
  *
- * @version 	26.1113.1
+ * @version 	26.1203.1
  */
 class ipUtil
 {

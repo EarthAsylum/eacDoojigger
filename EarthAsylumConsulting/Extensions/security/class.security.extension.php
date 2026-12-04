@@ -17,7 +17,7 @@ if (! class_exists(__NAMESPACE__.'\security_extension', false) )
 		/**
 		 * @var string extension version
 		 */
-		const VERSION			= '26.1115.1';
+		const VERSION			= '26.1201.1';
 
 		/**
 		 * @var string extension alias
@@ -91,7 +91,7 @@ if (! class_exists(__NAMESPACE__.'\security_extension', false) )
 				$this->add_action('admin_enqueue_styles', function($styleId)
 				{
 					$style =
-						'.dashicons-networking {position: absolute; top: 1px; right: 2px; font-size: 16px; opacity: .5;}'.
+						'.svg-icons-networking,.dashicons-networking {position: absolute; top: 1px; right: 2px; font-size: 16px; opacity: .5;}'.
 						'#secPassLock {width: 85%; max-width: 30em;}'.
 						'#secPassLock-ticks {display: flex; width: 86%; max-width: 38.5em;}'.
 

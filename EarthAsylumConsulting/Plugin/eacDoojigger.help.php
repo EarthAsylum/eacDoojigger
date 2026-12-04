@@ -1,4 +1,16 @@
 <?php
+/**
+ * Primary plugin file - {eac}Doojigger for WordPress
+ *
+ * contextual help content
+ *
+ * @category	WordPress Plugin
+ * @package		{eac}Doojigger
+ * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
+ * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
+ * @version 	26.1201.1
+ */
+
 defined( 'ABSPATH' ) or exit;
 
 ob_start();
@@ -69,7 +81,7 @@ if ($this->isSettingsPage('Tools'))
 $this->addPluginSidebarText('<h4>For more information:</h4>');
 
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-info-outline eac-logo-orange'></span>About This Plugin",
+	$this->dash_to_svg("<span class='dashicons dashicons-info-outline eac-logo-orange'>")."</span>About This Plugin",
 	( is_multisite()
 		? network_admin_url('plugin-install.php')
 		: admin_url('plugin-install.php')
@@ -78,17 +90,17 @@ $this->addPluginSidebarLink(
 	$this->pluginHeader('Title')." Plugin Information Page"
 );
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-plugins-checked eac-logo-orange'></span>Derivative Plugins",
+	$this->dash_to_svg("<span class='dashicons dashicons-plugins-checked eac-logo-orange'>")."</span>Derivative Plugins",
 	$this->getDocumentationURL(true,'/derivatives'),
 	"Custom Plugin Derivatives"
 );
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-admin-generic eac-logo-orange'></span>Custom Extensions",
+	$this->dash_to_svg("<span class='dashicons dashicons-admin-generic eac-logo-orange'>")."</span>Custom Extensions",
 	$this->getDocumentationURL(true,'/extensions'),
 	"Custom Plugin Extensions"
 );
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-admin-settings eac-logo-orange'></span>Admin Options",
+	$this->dash_to_svg("<span class='dashicons dashicons-admin-settings eac-logo-orange'>")."</span>Admin Options",
 	$this->getDocumentationURL(true,'/options'),
 	"Custom Administrator Options"
 );

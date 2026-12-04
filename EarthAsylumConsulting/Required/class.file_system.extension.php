@@ -21,7 +21,7 @@ class file_system_extension extends \EarthAsylumConsulting\abstract_extension
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '26.0905.1';
+	const VERSION	= '26.1202.1';
 
 	/**
 	 * @var string extension alias
@@ -265,7 +265,7 @@ class file_system_extension extends \EarthAsylumConsulting\abstract_extension
 				$form 	= sanitize_url($args['form_post']);
 				$nonce  = wp_create_nonce(__FUNCTION__);
 				$this->add_admin_notice($notice,'error',
-					'<span class="dashicons dashicons-admin-network"></span> '.
+					$this->plugin->dash_to_svg('<span class="dashicons dashicons-admin-network">').'</span> '.
 					'[<a href="'.add_query_arg(['fs'=>$nonce],$form ).
 					'">Enter your file system connection information to complete this action</a>]'
 				);

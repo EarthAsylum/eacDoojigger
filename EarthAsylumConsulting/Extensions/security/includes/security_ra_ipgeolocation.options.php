@@ -8,7 +8,7 @@
  * @package		{eac}Doojigger\Extensions
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2024 EarthAsylum Consulting <www.EarthAsylum.com>
- * @version 	24.1025.1
+ * @version 	24.1202.1
  */
 
 defined( 'ABSPATH' ) or exit;
@@ -43,7 +43,7 @@ if ($reset = $this->isRateLimit()) {
 		[
 			'_paused'		=> array(
 				'type'		=>	'display',
-				'label'		=>	'<span class="dashicons dashicons-warning"></span> ',
+				'label'		=>	$this->plugin->dash_to_svg('<span class="dashicons dashicons-warning">').'</span> ',
 				'default'	=>	'<em>IpGeoLocation has been paused until '.
 								wp_date($this->plugin->date_time_format,$reset[1]).
 								' due to rate limit.</em>',

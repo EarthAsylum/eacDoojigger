@@ -1,10 +1,10 @@
 === EarthAsylum Consulting {eac}Doojigger for WordPress ===
 Plugin URI:             https://eacDoojigger.earthasylum.com/
 Author:             	[EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:             3.3.4
-Last Updated:           15-Nov-2026
-Requires at least:      5.8
-Tested up to:           7.1
+Stable tag:             3.4.0
+Last Updated:           03-Dec-2026
+Requires at least:      5.9
+Tested up to:           7.2
 Requires PHP:           8.2
 Contributors:       	EarthAsylum@github,KevinBurkholder@wordpress
 Donate link:            https://github.com/sponsors/EarthAsylum
@@ -18,22 +18,35 @@ GitHub URI:             https://github.com/EarthAsylum/docs.eacDoojigger/wiki
 
 == Description ==
 
+![{eac}Doojigger](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/eacDoojigger-overview.svg)
+
 = Important Update =
 
-**As of August 2025, a free "basic edition" is available** on [GitHub][GitHub Repository], optionally supported via [GitHub Sponsorship][sponsorship].
+**Since August 2025, a free *basic edition* of {eac}Doojigger is available** below and on [GitHub][GitHub Repository], optionally supported via [GitHub Sponsorship][sponsorship].
 
-**Paid subscription plans are still sold** on the [product site][website] for those who want the full commercial offering.
+-	Register on 1 domain or 2 sites
+-	Access to all examples and extras
+-	Supports custom Doojiggers (derivative) plugins
+-	Includes all {eac}Doojigger extensions
+-	Supports up to 2 custom Doolollys (extensions)
+-	~~Enable Advanced Mode features~~
+-	~~$7.50 / Month, $90.00 / Year~~
+
+*Paid subscription plans are still sold* on the [product site][website] for those who want the full commercial offering.
 
 *The [Copyright](#copyright) and [End User License Agreement][EULA] still apply.*
 
+---
+
 📦 [Download eacDoojigger.zip][Download] - latest release, ready to install
+
+---
 
 [website]:			https://eacdoojigger.earthasylum.com/shop/
 [sponsorship]:		https://github.com/sponsors/EarthAsylum
-[download]:			https://swregistry.earthasylum.com/software-updates/eacdoojigger.zip
+[download]:			https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger.zip
 [GitHub Repository]:https://github.com/EarthAsylum/eacDoojigger
 [EULA]:				https://eacdoojigger.earthasylum.com/end-user-license-agreement/
-
 
 = Summary =
 
@@ -70,7 +83,7 @@ If you're customizing a WordPress site, code that needs to survive a theme chang
 
 = Provided With {eac}Doojigger =
 
-|   'Doolollys' & 'Doodads'             | Included extensions, helpers & Traits |
+|   *Doolollys* & *Doodads*             | Included extensions, helpers & Traits |
 |   :--------------------------------   |   :---------------    |
 |   *[File System Access]*              | Uses and provides easy access to the WP_Filesystem API for creating or updating files while maintaining permissions, compatibility, and security. |
 |   *[WPMU Installer]*                  | Uses the file system extension to easily install or update programs or files within the WordPress directory structure.|
@@ -116,14 +129,14 @@ Plus shared PHP traits for plugin loading, updates, contextual help, HTML input 
 |   *{eac}DoojiggerActionTimer*         | A timer/tracking utility to track the load/execution timing of WordPress actions and filters (as well as custom events) when WordPress loads. |
 
 
-|   Available 'Doojiggers'              |   Derivative Plugins  |
+|   Available *Doojiggers*              |   Derivative Plugins  |
 |   :--------------------------------   |   :---------------    |
 |   [{eac}SoftwareRegistry]             | A full-featured Software Registration/Licensing Server (used by {eac}Doojigger). |
 
 [{eac}SoftwareRegistry]:	https://swregistry.earthasylum.com/
 
 
-|   Available 'Doohickies'              |   Extension Plugins { [WordPress Repository] } |
+|   Available *Doohickeys*              |   Extension Plugins { [WordPress Repository] } { [Github Repository] } |
 |   :--------------------------------   |   :---------------    |
 |   [{eac}ObjectCache]                  | A light-weight and very efficient drop-in persistent object cache that uses a fast SQLite database and even faster APCu shared memory to cache WordPress objects. |
 |   [{eac}SimpleCDN]                    | Enables the use of Content Delivery Network assets on your WordPress site, significantly decreasing your page load times and improving the user experience. |
@@ -131,10 +144,11 @@ Plus shared PHP traits for plugin loading, updates, contextual help, HTML input 
 |   [{eac}SimpleAWS]                    | Includes and enables use of the Amazon Web Services (AWS) PHP Software Development Kit (SDK). |
 |   [{eac}Readme]                       | Translates a WordPress style markdown 'readme.txt' file and provides _shortcodes_ to access header lines, section blocks, or the entire document. |
 |   [{eac}SimpleGTM]                    | Installs the Google Tag Manager (gtm) or Google Analytics (gtag) script, sets default consent options, and enables tracking of views, searches, and, with WooCommerce, e-commerce actions. |
-|   [{eac}Cloudflare]                   | Provides control of several Cloudflare security and speed settings, intelligent caching management, short-term rate-limiting, and IP black-listing based on risk assessment from WordPress. |
+|   [{eac}Cloudflare]                   | Manage Cloudflare security and speed settings, smart caching, short-term rate limiting, and risk-based blacklisting from a single control point. |
 |   [{eac}MetaPixel]                    | Installs the Facebook/Meta Pixel to enable tracking of PageView, ViewContent, AddToCart, InitiateCheckout and Purchase events. |
 
 [WordPress Repository]:		https://wordpress.org/plugins/search/earthasylum/
+[GitHub Repository]:		https://github.com/EarthAsylum/
 
 [{eac}ObjectCache]:			https://eacdoojigger.earthasylum.com/objectcache/
 [{eac}SimpleCDN]:			https://eacdoojigger.earthasylum.com/eacsimplecdn/
@@ -149,14 +163,14 @@ __Extras & Examples__
 
 *Skeleton/example code* (`myAwesomePlugin`, `myAwesomeExtension`, `myFunctions`, `myOptionsTest`) ships separately as working starting points, available on [GitHub][explore on github].
 
-[explore on github] | [documentation wiki] | [download extras zip]
+>	[explore on github] | [documentation wiki] | [download extras zip]
 
 [explore on github]:		https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras
 [documentation wiki]:		https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
-[download extras zip]:		https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip
+[download extras zip]:		https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger-extras.zip
 
 
-= 'Doojiggers' - Custom Derivative Plugins =
+= *Doojiggers* - Custom Derivative Plugins =
 
 Once {eac}Doojigger is installed and registered, you can build your own plugin on its abstract classes and traits:
 
@@ -171,7 +185,7 @@ From there, your code only needs to handle your actual requirements — the Word
 >   See [instructions and examples](https://eacdoojigger.earthasylum.com/derivatives/) (found in the *[Extras]/Plugins/* folder).
 
 
-= 'Doolollys' - Custom Doojigger Extensions =
+= *Doolollys* - Custom Doojigger Extensions =
 
 An extension is a PHP class that adds functionality to the base plugin — as simple or complex as you need.
 
@@ -184,7 +198,7 @@ An extension is a PHP class that adds functionality to the base plugin — as si
 >   See [instructions and examples](https://eacdoojigger.earthasylum.com/extensions/) (found in the *[Extras]/Extensions/* folder).
 
 
-= 'Doohickeys' - Custom Extension Plugins =
+= *Doohickeys* - Custom Extension Plugins =
 
 Adding extensions directly into {eac}Doojigger's `Extensions` folder works, but an upgrade or re-install can overwrite them. To avoid that, package extensions as their own plugin instead — it responds to a filter from the base plugin telling it where to load additional extensions, and lives in its own plugin folder, safe from being overwritten.
 
@@ -252,7 +266,7 @@ _doojigger_ (n)
 
 _doololly_ (n)
 1. Any nameless small object, typically some form of gadget.
-2. *An extension added to a Doojigger*
+2. *An extension added to a Doojigger plugin*
 
 _doohickey_ (n)
 1. A thing (used in a vague way to refer to something whose name one does not know or cannot recall).
@@ -264,13 +278,13 @@ _doodad_ (n)
 
 ---
 
->   'Doojiggers' and 'Doohickeys' (plugins) have their own activation and deactivation processes whereas 'Doolollys' (extensions) are activated or deactivated along with their parent 'Doojigger'. 'Doohickeys' remain active but perform no function if their parent 'Doojigger' is deactivated.
+>   *Doojiggers* and *Doohickeys* (plugins) have their own activation and deactivation processes whereas *Doolollys* (extensions) are activated or deactivated along with their parent *Doojigger*. *Doohickeys* remain active but perform no function if their parent *Doojigger* is deactivated.
 
->   {eac}Doojigger is the ancestrial parent of all 'Doojiggers', 'Doolollys', and 'Doohickeys'.
+>   {eac}Doojigger is the ancestrial parent of all *Doojiggers*, *Doolollys*, and *Doohickeys*.
 
 = See Also =
 
-*Information on building with and using {eac}Doojigger*
+Information on building with and using {eac}Doojigger
 
 +   [{eac}Doojigger Derivatives](https://eacDoojigger.earthasylum.com/derivatives/)
 +   [{eac}Doojigger Extensions](https://eacDoojigger.earthasylum.com/extensions/)
@@ -279,11 +293,11 @@ _doodad_ (n)
 +   [{eac}Doojigger Contextual Help](https://eacDoojigger.earthasylum.com/contextual-help/)
 
 
-*{eac}Doojigger Information and Examples*
+{eac}Doojigger Information and Examples
 
 +   [{eac}Doojigger How-To...](https://eacDoojigger.earthasylum.com/how-to/)
 
-*'Doohickeys' (plugins) and 'Doolollys' (extensions) built with {eac}Doojigger*
+*Doohickeys* (plugins) and *Doolollys* (extensions) built with {eac}Doojigger
 
 +   [{eac}SoftwareRegistry]
 A full-featured Software Registration/Licensing Server built on {eac}Doojigger.
@@ -292,13 +306,13 @@ A full-featured Software Registration/Licensing Server built on {eac}Doojigger.
 A light-weight and very efficient drop-in persistent object cache that uses a fast SQLite database and even faster APCu shared memory to cache WordPress objects.
 
 +   [{eac}SimpleCDN]
-An {eac}Doojigger extension to enable the use of Content Delivery Network assets on your WordPress site, significantly decreasing your page load times and improving the user experience.
+A Doohickey to enable the use of Content Delivery Network assets on your WordPress site, significantly decreasing your page load times and improving the user experience.
 
 +   [{eac}SimpleSMTP]
-An {eac}Doojigger extension to configure WordPress wp_mail and phpmailer to use your SMTP (outgoing) mail server when sending email.
+Configures WordPress wp_mail and phpmailer to use your SMTP (outgoing) mail server when sending email.
 
 +   [{eac}SimpleAWS]
-An {eac}Doojigger extension to include and enable use of the Amazon Web Services (AWS) PHP Software Development Kit (SDK).
+A Doohickey to include and enable use of the Amazon Web Services (AWS) PHP Software Development Kit (SDK).
 
 +   [{eac}Readme]
 An {eac}Doojigger extension to translate a WordPress style markdown 'readme.txt' file and provides _shortcodes_ to access header lines, section blocks, or the entire document.
@@ -313,7 +327,7 @@ Provides control of several Cloudflare security and speed settings, intelligent 
 An {eac}Doojigger extension to install the Facebook/Meta Pixel to enable tracking of PageView, ViewContent, AddToCart, InitiateCheckout and Purchase events.
 
 +	[{eac}KeyValue]
-An easy to use, efficient, key-value pair storage mechanism for WordPress that takes advatage of the WP Object Cache. Similar to WP options/transients with less overhead and greater efficiency (and fewer hooks).
+An easy to use, efficient, key-value pair storage mechanism for WordPress that takes advatage of the WP Object Cache. Similar to WP options/transients with less overhead and greater efficiency.
 
 [{eac}SoftwareRegistry]:	https://swregistry.earthasylum.com/
 [{eac}ObjectCache]:			https://eacdoojigger.earthasylum.com/objectcache/
@@ -385,11 +399,11 @@ The *{eac}Doojigger Extras* (now at this [Github Repository](https://github.com/
 
 +   [Extras](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras)
 +   [Extras Documentation](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)
-+   [Extras Download](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)
++   [Extras Download](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger-extras.zip)
 
 = Who is EarthAsylum Consulting? =
 
-{EarthAsylum Consulting} is a one-person consulting agency, active since 2005, with decades of experience in technology and software development.
+*EarthAsylum Consulting* is a one-person consulting agency, active since 2005, with decades of experience in technology and software development.
 
 The focus for the last decade, or more, has been internet-based business software and technology management.
 
@@ -404,28 +418,32 @@ Thank you!
 == Screenshots ==
 
 1. General settings
-![General](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-1.png)
+![General](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-1.png)
 
 2. Tools settings
-![Tools](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-2.png)
+![Tools](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-2.png)
 
 3. Debugging settings
-![Debugging](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-3.png)
+![Debugging](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-3.png)
 
 4. Security settings
-![Security](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-4.png)
+![Security](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-4.png)
 
 5. Advanced Mode Menu
-![Advanced Mode](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/advanced-menu.png)
+![Advanced Mode](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/advanced-menu.png)
 
 9. My Awesome Plugin with My Awesome Extension
-![myAwesomePlugin](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-9.png)
+![myAwesomePlugin](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-9.png)
 
 10. My Awesome Plugin Contextual Help
-![ContextualHelp](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-10.png)
+![ContextualHelp](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-10.png)
 
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+
+Required for WordPress 7.2 (Admin screen layout compatibility).
 
 = 3.0 =
 
@@ -433,7 +451,7 @@ As of version 3.0, PHP 7 is no longer supported; {eac}Doojigger requires PHP 8.2
 
 == Copyright ==
 
-= Copyright © 2019-2026, *EarthAsylum Consulting*, All rights reserved. =
+= Copyright © 2019-2026, EarthAsylum Consulting, All rights reserved. =
 
 __This is proprietary, copyrighted software.__
 
@@ -448,6 +466,28 @@ See: [EarthAsylum Consulting EULA](https://eacDoojigger.earthasylum.com/end-user
 
 
 == Changelog ==
+
+= Version 3.4.0 – December 3, 2026 =
+
++	Compatible with WordPress 7.2.
++	Updated WordPress Requires at least to 5.9.
++	Using WordPress icon library to replace dashicons.
+	+	New `IconLibrary` helper.
+	+	Admin `dash_to_svg()` converts `<span class='dashicons'>` to `<span class='svg-icons'><svg>`.
+	+	Admin `dash_to_svg_map()` loads icon map from WP icon-library-manifest.php.
+	+	Admin `dash_to_svg_exists($dashicon)` to check existence of svg icon.
+	+	Stylesheet changes for icons.
++	Added needed tags for `<svg>` to internal `wp_kses()` function.
++	Changes effecting field info/tooltips required for new (WP 7.2) `wp_kses()`.
++	Replaced `wp_kses()` when rendering help sidebar links.
++	New `eacDoojigger_add_menu_page_icon` filter to override default icon (dashicons-admin-plugins|earthasylum/cogwheel).
++	New `eacDoojigger_add_menu_page_name` filter to override default name (plugin header title).
++	Changed this menu page name (Doojigger) and icon (Earthasylum/cogwheel).
++	Added `filter_text_field()` to sanitize and un-slash input variables.
++	Use `filter_var()` rather than `filter_input` for $_SERVER variables.
++	Use `filter_text_field()` as default filter for server/request input.
++	Improving (but still very much incomplete) support for language translations.
++	Renamed helper files, moved functions to Utilities.
 
 = Version 3.3.4 – November 15, 2026 =
 
@@ -600,7 +640,7 @@ See: [EarthAsylum Consulting EULA](https://eacDoojigger.earthasylum.com/end-user
 +   Add `allow_request_origin()` method, sets `http_origin` and `allowed_http_origins` filters.
 +   Add error_log on access_denied().
 +   Use Anonymous function to send headers in access_denied().
-+   Load theme extensions/doolollys after plugin extensions/doohickies.
++   Load theme extensions/doolollys after plugin extensions/Doohickeys.
 +   New `isDeveloperLicense()` and `isUnlimitedLicense()` methods.
 +   Add 'developer' and 'unlimited' to advanced mode settings array.
 +   Updated `swRegistrationUI` trait.

@@ -7,7 +7,7 @@ use Psr\Log\LogLevel as psr;
  * LogLevel class - define PHP/PSR-3 log levels
  *
  * @category	WordPress Plugin
- * @package		{eac}Doojigger\Helpers
+ * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
  * @version		26.0729.1

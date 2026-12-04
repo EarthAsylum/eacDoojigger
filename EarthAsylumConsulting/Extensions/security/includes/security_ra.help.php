@@ -6,7 +6,7 @@
  * @package		{eac}Doojigger\Extensions
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
- * @version		26.0904.1
+ * @version		26.1201.1
  *
  * included for admin_options_help() method
  */
@@ -24,7 +24,7 @@ $content = ob_get_clean();
 $this->addPluginHelpTab(self::TAB_NAME,$content,['Security','open']);
 
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-lock'></span>Security",
+	$this->plugin->dash_to_svg("<span class='dashicons dashicons-lock'>")."</span>Security",
 	"https://eacdoojigger.earthasylum.com/eacdoojigger-security/",
 	"{eac}Doojigger Security"
 );

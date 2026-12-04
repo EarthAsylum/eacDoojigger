@@ -1,6 +1,6 @@
 /**
  * {eac}Doojigger for WordPress - Administrator options screen stylesheet
- * @version 26.1015.1
+ * @version 26.1203.1
  */
 
 /*
@@ -109,10 +109,23 @@ details.settings-grid-head summary > * {display: inline;}
 	position: relative;
 	display: inline-block;
 	width: 100%;
-	margin: 3px 0;
 }
 
+/* svg/dash icons */
+span.svg-icons,
+span.dashicons {
+	display: inline-block;
+	vertical-align: middle;
+	text-decoration: none;
+	padding: 0 2px;
+	max-width: 2.25em;
+	max-height: 2.25em;
+}
+a.button span.dashicons {vertical-align: top !important;}
+
 /* [tooltip] (either help or info) icon */
+.settings-tooltip.svg-icons-editor-help,
+.settings-tooltip.svg-icons-info-outline,
 .settings-tooltip.dashicons-editor-help,
 .settings-tooltip.dashicons-info-outline {
 	position: absolute; top: 2px; left: unset;
@@ -123,21 +136,24 @@ details.settings-grid-head summary > * {display: inline;}
 	opacity: .5;
 }
 /* network sharing */
+.settings-tooltip.svg-icons-networking,
+.settings-tooltip.svg-icons-share-alt,
 .settings-tooltip.dashicons-networking,
 .settings-tooltip.dashicons-share-alt {
-	position: absolute; top: 1px; right: 2px;
+	position: absolute; top: 2px; right: 2px;
 	visibility: hidden; overflow: hidden;
 	font-size: 1.36em;
 	color: var(--eac-admin-icon);
 	opacity: .5;
+	max-width: 1.25em;
 }
 
 /* -- handled in tooltip js --
 .settings-tooltip.dashicons:before {visibility: visible;}
  */
-.settings-tooltip.dashicons:hover {
-	opacity: 1;
-}
+.settings-tooltip.svg-icons:hover,
+.settings-tooltip.dashicons:hover {opacity: 1;}
+
 /* [tooltip] popup */
 .ui-tooltip {
 	position: absolute; z-index: 9999;
@@ -149,6 +165,7 @@ details.settings-grid-head summary > * {display: inline;}
 	border-left: 4px solid  var(--eac-admin-highlight);
 	box-shadow: 1px 1px 10px var(--eac-wp-medium-gray);
 }
+.ui-tooltip svg {display: none;}
 
 /* [title] */
 .settings-grid-item blockquote {
@@ -332,12 +349,16 @@ table#settings_system_info tbody td {min-width: 12em;}
 #settings_banner #settings_info {
 	margin: 0.67em 0.5em;
 }
+#settings_info .svg-icons.button,
+#settings_info .svg-icons.button-primary,
+#settings_info .svg-icons.button-secondary,
 #settings_info .dashicons.button,
 #settings_info .dashicons.button-primary,
 #settings_info .dashicons.button-secondary {
 	width: 48px; height: 1.5em; min-height: auto; padding: 0;
 	font-size: 1.75em; line-height: 1.4; text-align: center;
 }
+#settings_info .svg-icons p,
 #settings_info .dashicons p {
 	font-size: .5em; color: initial; margin: -4px 0; overflow: hidden;
 }
@@ -381,12 +402,12 @@ table#settings_system_info tbody td {min-width: 12em;}
 	fieldset.settings-grid-container {grid-template-columns: none; grid-row-gap: 0;}
 	.settings-grid-item {padding-top: 0;}
 	.settings-grid-item-label {padding: .5em;}
+	.settings-tooltip.svg-icons-editor-help,
+	.settings-tooltip.svg-icons-info-outline,
 	.settings-tooltip.dashicons-editor-help,
 	.settings-tooltip.dashicons-info-outline {right: 0;}
 	#wpadminbar {position: fixed;}
 }
-
-.dashicons {text-decoration: none; padding: 0 2px;}
 
 .eac-logo-gray {color: var(--eac-logo-gray) !important;}
 .eac-logo-green {color: var(--eac-logo-green) !important;}

@@ -1,7 +1,10 @@
 <?php
 namespace EarthAsylumConsulting;
 
-use EarthAsylumConsulting\Helpers\wp_config_editor;
+use EarthAsylumConsulting\Helpers\ {
+	IconLibrary,
+	wp_config_editor
+};
 
 /**
  * {eac}Doojigger for WordPress - Plugin back-end (administration) methods and hooks.
@@ -10,7 +13,7 @@ use EarthAsylumConsulting\Helpers\wp_config_editor;
  * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1030.1
+ * @version		26.1203.1
  * @link		https://eacDoojigger.earthasylum.com/
  * @see 		https://eacDoojigger.earthasylum.com/phpdoc/
  * @used-by		\EarthAsylumConsulting\abstract_context
@@ -718,7 +721,7 @@ abstract class abstract_backend extends abstract_core
 			if ($useTransformer)			// using wp-config-transformer
 			{
 				try {
-					return new \EarthAsylumConsulting\Helpers\wpconfig_editor( $filePath );
+					return new wpconfig_editor( $filePath );
 				} catch (\Throwable $e) {return false;}
 			}
 		}
@@ -1062,10 +1065,10 @@ abstract class abstract_backend extends abstract_core
 	private function admin_notice_msg(string $message, string $moreInfo=''): string
 	{
 		// $message may end up wrapped in <p>...</p> by get_admin_notice()
-		$message = "<strong>".nl2br(__($message,$this->PLUGIN_TEXTDOMAIN))."</strong>";
+		$message = "<strong>".nl2br($message)."</strong>";
 		if (!empty($moreInfo))
 		{
-			$message .= '<br>'.nl2br(__($moreInfo,$this->PLUGIN_TEXTDOMAIN));
+			$message .= '<br>'.nl2br($moreInfo);
 		}
 		return $message;
 	}
@@ -1171,6 +1174,15 @@ abstract class abstract_backend extends abstract_core
 			}
 			if ( in_array('Main Sidebar',$optionsArray) )
 			{
+				$displayIcon = 'dashicons-admin-plugins';
+				if (str_starts_with(__NAMESPACE__,'EarthAsylumConsulting')
+				&& function_exists('wp_is_valid_icon_name')
+				&& wp_is_valid_icon_name( 'earthasylum/cogwheel' ) ) {
+					$displayIcon = 'earthasylum/cogwheel';
+					$displayName = str_replace('{eac}','',$displayName);
+				}
+				$displayIcon = $this->apply_filters('add_menu_page_icon',$displayIcon);
+				$displayName = $this->apply_filters('add_menu_page_name',$displayName);
 				// action: load-toplevel_page_eacdoojigger-site-settings
 				add_menu_page(
 							$displayName,
@@ -1178,7 +1190,7 @@ abstract class abstract_backend extends abstract_core
 							'manage_options',
 							$this->getSettingsSlug(),
 						    $this->getSettingsCallback(),
-							'dashicons-admin-plugins',
+							$displayIcon,
 							(($this->is_network_admin()) ? 21 : 66) // position after Plugins (20/65) menu item
 				);
 				$tab = false;
@@ -1218,10 +1230,11 @@ abstract class abstract_backend extends abstract_core
 			if ($isTab) $isTab = $this->toKeyString($isTab);
 			if (wp_doing_ajax())
 			{
-				if (isset($_SERVER['HTTP_REFERER']) && str_contains($_SERVER['HTTP_REFERER'], $this->getSettingsSlug()))
+				$referer = $this->varServer('HTTP_REFERER');
+				if (str_contains($referer, $this->getSettingsSlug()))
 				{
 					$this->is_settings_page = true;
-					if ($isTab) return ( str_ends_with($_SERVER['HTTP_REFERER'],$isTab) );
+					if ($isTab) return ( str_ends_with($referer,$isTab) );
 				}
 			}
 			else
@@ -1308,8 +1321,8 @@ abstract class abstract_backend extends abstract_core
 					if ($this->className != 'eacDoojigger')
 					{
 						$this->addPluginSidebarLink(
-							"<span class='dashicons dashicons-admin-plugins eac-gray'></span>".
-								"<span class='eac-logo-orange'>{<span class='eac-logo-green'>eac</span>}Doojigger</span>",
+							$this->dash_to_svg("<span class='dashicons dashicons-admin-plugins eac-gray'>")."</span>".
+							"<span class='eac-logo-orange'>{<span class='eac-logo-green'>eac</span>}Doojigger</span>",
 							"https://eacdoojigger.earthasylum.com/",
 							"This plugin is an {eac}Doojigger Derivative"
 						);
@@ -1935,7 +1948,7 @@ abstract class abstract_backend extends abstract_core
 		$currentTab 	= $tabName = current($tabName); // tab display value
 		$settingsGroup 	= $this->getSettingsGroup($currentTab);
 
-		if ($_SERVER['REQUEST_METHOD'] == 'GET')
+		if ($this->varServer('REQUEST_METHOD') == 'GET')
 		{
 			// set default values for non-existing options
 			$this->set_option_defaults();
@@ -1953,7 +1966,7 @@ abstract class abstract_backend extends abstract_core
 		echo "<div class='wrap {$pluginClass} {$settingsGroup}'>\n";
 
 		$h1 = 	"<h1 id='settings_h1'>".
-				__( $this->pluginHeader('Title') . ($this->is_network_admin() ? ' Network' : ' Site') . ' Settings', $this->PLUGIN_TEXTDOMAIN ).
+				$this->pluginHeader('Title') . ($this->is_network_admin() ? ' Network' : ' Site') . ' Settings' .
 				"</h1>\n";
 		/**
 		 * filter {classname}_options_form_h1_html
@@ -1968,10 +1981,9 @@ abstract class abstract_backend extends abstract_core
 			: " <small>(v".$this->getSemanticVersion()->primary.")</small>";
 		$h2  =
 		$h2a =	"<h2 id='settings_h2'>".
-				"(<span style='color:var(--eac-admin-icon)' class='dashicons dashicons-admin-settings'></span>) ".
-				__( $this->pluginHeader('Name'), $this->PLUGIN_TEXTDOMAIN ).
-				$h2Version.' - '.
-				__( $currentTab, $this->PLUGIN_TEXTDOMAIN ).
+				"(".$this->dash_to_svg("<span style='color:var(--eac-admin-icon)' class='dashicons dashicons-admin-settings'>")."</span>) ".
+				$this->pluginHeader('Name').
+				$h2Version.' - '.$currentTab.
 				"</h2>\n";
 
 		// add clickable link to enable/disable advanced mode
@@ -2020,7 +2032,7 @@ abstract class abstract_backend extends abstract_core
 		 */
 		$this->do_action( 'options_settings_form' );
 
-		echo "<form name='options_form' id='options_form' method='post' enctype='multipart/form-data' action='".esc_url($_SERVER['REQUEST_URI'])."' style='margin-top: 1em;'>\n";
+		echo "<form name='options_form' id='options_form' method='post' enctype='multipart/form-data' action='".esc_url($this->varServer('REQUEST_URI'))."' style='margin-top: 1em;'>\n";
 			// settings api - outputs hidden nonce, action, option_page and referer fields for a settings page.
 			settings_fields($settingsGroup);
 
@@ -2034,7 +2046,7 @@ abstract class abstract_backend extends abstract_core
 				parse_str('page='.$this->getSettingsSlug($tabName),$query_args);
 				echo "\t<a href='".
 					add_query_arg($query_args,
-					$_SERVER['REQUEST_URI']).
+					$this->varServer('REQUEST_URI')).
 				//	admin_url('admin.php')).
 					"' class='wp-ui-highlight nav-tab";
 				if ($currentTab == $tabName) echo " nav-tab-active active";
@@ -2128,62 +2140,62 @@ abstract class abstract_backend extends abstract_core
 		$info = "";
 
 		if (function_exists('php_uname')) { // may be disabled
-			$info .= "<tr><td>". __('System', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+			$info .= "<tr><td>". __('System', 'eacDoojigger') ."</td>";
 			$info .= "<td>". esc_attr(php_uname()) ."</td></tr>\n";
 		}
 
-		$info .= "<tr><td>". __('Server', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('Server', 'eacDoojigger') ."</td>";
 		$info .= "<td>". esc_attr($this->varServer('SERVER_SOFTWARE')) .
 				 " (". esc_attr($this->varServer('SERVER_NAME'))." | ".esc_attr($this->varServer('SERVER_ADDR')) .")</td></tr>\n";
 
-		$info .= "<tr><td>". __('PHP Version', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('PHP Version', 'eacDoojigger') ."</td>";
 		$info .= "<td>". phpversion()." (".php_sapi_name().")" ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('PHP Memory Used', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('PHP Memory Used', 'eacDoojigger') ."</td>";
 		$info .= "<td>". round((memory_get_peak_usage(false) / 1024) / 1024).'M of '.ini_get('memory_limit') ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('PHP User', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('PHP User', 'eacDoojigger') ."</td>";
 		$info .= "<td>". $phpUser ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('WordPress Version', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('WordPress Version', 'eacDoojigger') ."</td>";
 		$info .= "<td>". get_bloginfo('version') ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('WordPress Environment', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('WordPress Environment', 'eacDoojigger') ."</td>";
 		$info .= "<td>". esc_attr($environment) ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('WordPress File Access', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('WordPress File Access', 'eacDoojigger') ."</td>";
 		$info .= "<td>". get_filesystem_method()." ".$ftpUser ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('MySQL Version', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('MySQL Version', 'eacDoojigger') ."</td>";
 		$info .= "<td>". $this->wpdb->db_server_info() ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('Database', $this->PLUGIN_TEXTDOMAIN) ."</td>";
-		$info .= "<td>". __('Name',$this->PLUGIN_TEXTDOMAIN).': "'.$this->wpdb->dbname.'", '.
-					 __('Table Prefix',$this->PLUGIN_TEXTDOMAIN).': "'.$this->wpdb->prefix.'"' ."</td></tr>\n";
+		$info .= "<tr><td>". __('Database', 'eacDoojigger') ."</td>";
+		$info .= "<td>". __('Name','eacDoojigger').': "'.$this->wpdb->dbname.'", '.
+					 __('Table Prefix','eacDoojigger').': "'.$this->wpdb->prefix.'"' ."</td></tr>\n";
 
 		if (defined('WC_VERSION')) {
-			$info .= "<tr><td>". __('WooCommerce Version', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+			$info .= "<tr><td>". __('WooCommerce Version', 'eacDoojigger') ."</td>";
 			$info .= "<td>". WC_VERSION ."</td></tr>\n";
 		}
 
 		if (defined('EACDOOJIGGER_VERSION')) {
-			$info .= "<tr><td>". __($this->className.' Version', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+			$info .= "<tr><td>". __($this->className.' Version', 'eacDoojigger') ."</td>";
 			$info .= "<td>". $this->getRelease() ."</td></tr>\n";
 		}
 
-		$info .= "<tr><td>". __('Plugin Base', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('Plugin Base', 'eacDoojigger') ."</td>";
 		$info .= "<td>". $this->PLUGIN_SLUG .' ('.get_class($this).')' ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('Plugin Installed', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('Plugin Installed', 'eacDoojigger') ."</td>";
 		$info .= "<td>". wp_date($this->date_time_format,filemtime($this->pluginHeader('PluginDir'))) ."</td></tr>\n";
 
-		$info .= "<tr><td>". __('Network Enabled', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+		$info .= "<tr><td>". __('Network Enabled', 'eacDoojigger') ."</td>";
 		$info .= "<td>". ( ($this->is_network_enabled()) ? 'True' : 'False' ) ."</td></tr>\n";
 
-	//	$info .= "<tr><td>". __('Parent Page', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+	//	$info .= "<tr><td>". __('Parent Page', 'eacDoojigger') ."</td>";
 	//	$info .= "<td>". get_admin_page_parent() ."</td></tr>\n";
 
-	//	$info .= "<tr><td>". __('Page Title', $this->PLUGIN_TEXTDOMAIN) ."</td>";
+	//	$info .= "<tr><td>". __('Page Title', 'eacDoojigger') ."</td>";
 	//	$info .= "<td>". get_admin_page_title() ."</td></tr>\n";
 
 		/**
@@ -2539,8 +2551,8 @@ abstract class abstract_backend extends abstract_core
 			// add tooltip
 			if (is_string($optionData['tooltip']) && !empty($optionData['tooltip']))
 			{
-				echo "\n\t\t<span class='settings-tooltip dashicons dashicons-editor-help' style='margin-left: -1.35em;' title=\"".trim(strip_tags($displayName))."\">".
-					 __($optionData['tooltip'],$this->PLUGIN_TEXTDOMAIN)."</span>";
+				echo "\n\t\t".$this->dash_to_svg("<span class='settings-tooltip dashicons dashicons-editor-help' style='margin-left: -1.35em;' title=\"".trim(strip_tags($displayName))."\">").
+					 $optionData['tooltip']."</span>";
 			}
 			$optionData['attributes']['onclick'] = "eacDoojigger.toggle_settings('{$groupClass}',this.firstElementChild.checked);";
 			$this->options_settings_page_field($optionKey, $optionData, $optionValue);
@@ -2590,7 +2602,7 @@ abstract class abstract_backend extends abstract_core
 		$optionMeta = array_merge(self::OPTION_META_KEYS,$optionMeta);
 		$optionMeta['value'] =  $optionValue ?: $optionMeta['default'];
 
-		$displayName = __($this->wp_kses($optionMeta['label'] ?? ''),$this->PLUGIN_TEXTDOMAIN);
+		$displayName = $this->wp_kses($optionMeta['label'] ?? '');
 		$style = ($optionMeta['type'] == 'hidden') ? " style='display:none;'" : "";
 
 		// process string replacement [meta name] with meta value
@@ -2614,9 +2626,9 @@ abstract class abstract_backend extends abstract_core
 		// maybe move [info] to [tooltip]
 		if ( $this->automatic_tooltips && !empty($optionMeta['info']) && ($optionMeta['tooltip'] === '' || $optionMeta['tooltip'] === true) )
 		{
-			$info 	= str_replace(['<br>','<br/>'],'<br />',$optionMeta['info']);
+			$info 	= str_replace(['<br/>','<br />'],'<br>',$optionMeta['info']);
 			$tooltip= $this->wp_kses($info,['a'=>false,'details'=>false]);
-			if ($info == $tooltip) {
+			if ($info == $tooltip || html_entity_decode($info) == $tooltip) {
 				$tooltip = str_replace(['<mark>','</mark>'],['<small><em>','</em></small>'],$optionMeta['info']);
 				$optionMeta['tooltip'] = str_replace(['"',"\n"],['&quot;',"<br>"],trim($tooltip));
 				$optionMeta['info'] = '';
@@ -2630,8 +2642,8 @@ abstract class abstract_backend extends abstract_core
 		// add tooltip
 		if (is_string($optionMeta['tooltip']) && !empty($optionMeta['tooltip']))
 		{
-			echo "\n\t\t<span class='settings-tooltip dashicons dashicons-editor-help' title=\"".trim(strip_tags($displayName))."\">".
-				 __($optionMeta['tooltip'],$this->PLUGIN_TEXTDOMAIN)."</span>";
+			echo "\n\t\t".$this->dash_to_svg("<span class='settings-tooltip dashicons dashicons-editor-help' title=\"".trim(strip_tags($displayName))."\">").
+				 $optionMeta['tooltip']."</span>";
 		}
 
 		echo "\n\t</div>\n";
@@ -2662,7 +2674,7 @@ abstract class abstract_backend extends abstract_core
 		if ($optionMeta['type'] == 'help') return;
 
 		$optionKey = esc_attr($optionKey);
-		$displayName = __($this->wp_kses($optionMeta['label'] ?? ''),$this->PLUGIN_TEXTDOMAIN);
+		$displayName = $this->wp_kses($optionMeta['label'] ?? '');
 
 		// maybe convert single checkbox to switch
 		if ($optionMeta['type'] == 'checkbox')
@@ -2770,11 +2782,10 @@ abstract class abstract_backend extends abstract_core
 					$optionMeta['default'] = $networkValue;
 				}
 			}
-
 			if (isset($networkTitle))
 			{
-				$optionMeta['after'] .= "<span class='settings-tooltip dashicons dashicons-networking' ".
-										"title='MultiSite Enabled'>{$networkTitle}</span>";
+				$optionMeta['after'] .= $this->dash_to_svg("<span class='settings-tooltip dashicons dashicons-networking' ".
+										"title='MultiSite Enabled'>")."{$networkTitle}</span>";
 			}
 		}
 
@@ -2796,11 +2807,11 @@ abstract class abstract_backend extends abstract_core
 
 		if (!empty($optionMeta['title']))
 		{
-			$html .= $tab."<blockquote>".__($this->wp_kses($optionMeta['title']),$this->PLUGIN_TEXTDOMAIN)."</blockquote>";
+			$html .= $tab."<blockquote>".$this->wp_kses($optionMeta['title'])."</blockquote>";
 		}
 		if (!empty($optionMeta['before']))
 		{
-			$html .= $tab.__($this->wp_kses($optionMeta['before']),$this->PLUGIN_TEXTDOMAIN);
+			$html .= $tab.$this->wp_kses($optionMeta['before']);
 		}
 
 		switch ($optionMeta['type'])
@@ -2919,6 +2930,7 @@ abstract class abstract_backend extends abstract_core
 						break;
 					case is_scalar($value):
 						$html .= $this->wp_kses( wp_unslash($value) );
+					//	$html .= wp_unslash($value);
 						break;
 					default:
 						try {
@@ -2933,7 +2945,7 @@ abstract class abstract_backend extends abstract_core
 
 			case 'custom':
 				// custom fields must be handled by the '{classname}_options_form_input_{fieldname}' filter
-				$html .= $tab."<code type='custom'>".__("requires",$this->PLUGIN_TEXTDOMAIN).": add_filter('{$this->className}_options_form_input_{$optionKey}','custom_input_function',10,4)</code>";
+				$html .= $tab."<code type='custom'>".__("requires",'eacDoojigger').": add_filter('{$this->className}_options_form_input_{$optionKey}','custom_input_function',10,4)</code>";
 				break;
 
 			case 'file':
@@ -2971,12 +2983,12 @@ abstract class abstract_backend extends abstract_core
 
 		if (!empty($optionMeta['after']))
 		{
-			$html .= $tab.__($this->wp_kses($optionMeta['after']),$this->PLUGIN_TEXTDOMAIN);
+			$html .= $tab.$this->wp_kses($optionMeta['after']);
 		}
 
 		if (!empty($optionMeta['info']))
 		{
-			$html .= $tab."<cite>".__($this->wp_kses($optionMeta['info']),$this->PLUGIN_TEXTDOMAIN)."</cite>";
+			$html .= $tab."<cite>".$this->wp_kses($optionMeta['info'])."</cite>";
 		}
 
 		/**
@@ -3046,7 +3058,7 @@ abstract class abstract_backend extends abstract_core
 			$help = $this->apply_filters( "plugin_help_field",
 				[
 					'tab'		=> $helpTabs,
-					'label'		=> __($optionMeta['label'],$this->PLUGIN_TEXTDOMAIN),
+					'label'		=> $optionMeta['label'],
 					'content'	=> $help,
 				],
 				$optionKey, $optionMeta
@@ -3263,24 +3275,30 @@ abstract class abstract_backend extends abstract_core
 		?>
 		jQuery(function($) {
 			// for our options-settings page fields
-			$( '.settings-tooltip.dashicons' ).tooltip({
+			$( '.settings-tooltip.dashicons,.settings-tooltip.svg-icons' ).tooltip({
 				content: function() {
 					var e = $( this );
 					var v = e.data( 'tooltip' ) || e.html();
 					var t = e.attr( 'title' );
 					return (v)
 						? ( (t) ? '<div><strong>'+t+'</strong></div> '+v : v ) : t;
-				}
+				},
+				position: {at: "left+15 top+15", collision: "flipfit"},
+				show: { effect: "fadeIn", duration: 800 },
+				hide: { effect: "fadeOut", duration: 800 }
 			});
 			// make tooltip icon visible
 			document.head.appendChild( document.createElement("style") )
-					.innerHTML = ".settings-tooltip.dashicons::before { visibility: visible; }";
+					.innerHTML = ".settings-tooltip.dashicons::before,.settings-tooltip.svg-icons svg { visibility: visible; }";
 			// for other pages/sections/fields
-			$( 'abbr,.tooltip.dashicons,[data-tooltip]:not(.settings-tooltip)' ).tooltip({
+			$( 'abbr,.tooltip.dashicons,.tooltip.svg-icons,[data-tooltip]:not(.settings-tooltip)' ).tooltip({
 				content: function() {
 					var e = $( this );
 					return ( e.data( 'tooltip' ) || e.attr( 'title' ) ).replace(/\r\n|\r|\n/g, '<br>');
-				}
+				},
+				position: {at: "left+10 bottom", collision: "flipfit"},
+				show: { effect: "fadeIn", duration: 800 },
+				hide: { effect: "fadeOut", duration: 800 }
 			});
 		});
 		<?php
@@ -3300,12 +3318,53 @@ abstract class abstract_backend extends abstract_core
 		return array_map(function($choice)
 			{
 				return [
-				//	'option'	=> esc_attr__(key($choice), $this->PLUGIN_TEXTDOMAIN),
 					'option'	=> $this->wp_kses(key($choice)),
 					'value'		=> esc_attr(current($choice))
 				];
 			},
 			$this->parseAttributes($choices,true)	// array of arrays
 		);
+	}
+
+
+	/**
+	 * Maps dashicons slugs to WP SVG icons. (e.g. 'dashicons-admin-post' => 'core-admin/pin').
+	 *
+	 * @param string $dashName 'dashicons-*',
+	 * @return the matched svg icon name or the original $dashName, or the icon map array
+	 */
+	protected function dash_to_svg_map(?string $dashName = null)
+	{
+		return IconLibrary::dash_to_svg_map($dashName);
+	}
+
+
+	/**
+	 * does a svg icon exists for a dashicon
+	 *
+	 * @param string $dashName 'dashicons-*'
+	 */
+	public function dash_to_svg_exists(string $dashName): bool
+	{
+		return IconLibrary::dash_to_svg_exists($dashName);
+	}
+
+
+	/**
+	 * Replaces dashicon classes on opening <span> tags with an inline SVG icon
+	 * while keeping all other attributes (style, title, etc.) and inner content.
+	 *
+	 * @example $this->dash_to_svg("<span class='dashicons dashicons-icon'>");
+	 * 							=	<span class='svg-icons svg-icons-icon'><svg...>
+	 *
+	 * @see https://wordpress.github.io/gutenberg/?path=/story/icons-icon--library
+	 *
+	 * @param string $span_tag opening <span> tag containing dashicon.
+	 * @param int $size icon size
+	 * @return string Updated span tag with svg icon
+	 */
+	public function dash_to_svg( string $span_tag, int $size = 20 ): string
+	{
+		return IconLibrary::dash_to_svg($span_tag,$size);
 	}
 }

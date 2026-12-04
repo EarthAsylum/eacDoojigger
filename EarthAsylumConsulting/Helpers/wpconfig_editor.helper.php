@@ -7,7 +7,7 @@ require_once('vendor/wp-config-transformer/src/WPConfigTransformer.php');
  * wpconfig editor class - uses WPConfigTransformer to edit wp-config.php using WP_Filesystem
  *
  * @category	WordPress Plugin
- * @package		{eac}Doojigger\Helpers
+ * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2024 EarthAsylum Consulting <www.EarthAsylum.com>
  */

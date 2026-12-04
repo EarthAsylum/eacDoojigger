@@ -1,5 +1,27 @@
 ### Changelog
 
+#### Version 3.4.0 – December 3, 2026
+
++	Compatible with WordPress 7.2.
++	Updated WordPress Requires at least to 5.9.
++	Using WordPress icon library to replace dashicons.
+	+	New `IconLibrary` helper.
+	+	Admin `dash_to_svg()` converts `<span class='dashicons'>` to `<span class='svg-icons'><svg>`.
+	+	Admin `dash_to_svg_map()` loads icon map from WP icon-library-manifest.php.
+	+	Admin `dash_to_svg_exists($dashicon)` to check existence of svg icon.
+	+	Stylesheet changes for icons.
++	Added needed tags for `<svg>` to internal `wp_kses()` function.
++	Changes effecting field info/tooltips required for new (WP 7.2) `wp_kses()`.
++	Replaced `wp_kses()` when rendering help sidebar links.
++	New `eacDoojigger_add_menu_page_icon` filter to override default icon (dashicons-admin-plugins|earthasylum/cogwheel).
++	New `eacDoojigger_add_menu_page_name` filter to override default name (plugin header title).
++	Changed this menu page name (Doojigger) and icon (Earthasylum/cogwheel).
++	Added `filter_text_field()` to sanitize and un-slash input variables.
++	Use `filter_var()` rather than `filter_input` for $_SERVER variables.
++	Use `filter_text_field()` as default filter for server/request input.
++	Improving (but still very much incomplete) support for language translations.
++	Renamed helper files, moved functions to Utilities.
+
 #### Version 3.3.4 – November 15, 2026
 
 +	Tweaks In Risk assessment:

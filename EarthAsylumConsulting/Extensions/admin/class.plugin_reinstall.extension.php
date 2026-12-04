@@ -19,7 +19,7 @@ if (! class_exists(__NAMESPACE__.'\plugin_reinstall', false) )
 		/**
 		 * @var string extension version
 		 */
-		const VERSION	= '26.0915.1';
+		const VERSION	= '26.1202.1';
 
 		/**
 		 * @var string extension tab name
@@ -205,10 +205,11 @@ if (! class_exists(__NAMESPACE__.'\plugin_reinstall', false) )
 				return sprintf(
 						'<a href="%1$s" data-tooltip title="%2$s">%3$s</a>',
 						$linkURL,
-						esc_attr( sprintf( __( "{$title}", $this->plugin->PLUGIN_TEXTDOMAIN ), $pluginId,$version ) ),
-						'<span title="'.$source.'" class="dashicons dashicons-controls-repeat" style="color:'.$color.';"></span>'.
-						sprintf( __( "{$name}", $this->plugin->PLUGIN_TEXTDOMAIN ), $pluginId,$slug ),
-
+						esc_attr( sprintf( "{$title}", $pluginId,$version ) ),
+						$this->plugin->dash_to_svg(
+							'<span title="'.$source.'" class="dashicons dashicons-controls-repeat" style="vertical-align: middle; color:'.$color.';">',28
+						).'</span>'.
+						sprintf( "{$name}", $pluginId,$slug ),
 				);
 			}
 			return '';

@@ -5,10 +5,10 @@
  * @category	WordPress Plugin
  * @package		{eac}Doojigger\Extensions
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
- * @copyright	Copyright (c) 2023 EarthAsylum Consulting <www.EarthAsylum.com>
+ * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
  *
  * included for admin_options_settings() method
- * @version 23.1028.1
+ * @version 26.1202.1
  */
 
 defined( 'ABSPATH' ) or exit;
@@ -19,7 +19,7 @@ $this->registerExtensionOptions( $this->className,
 	[
 		'_fs_describe'		=> array(
 				'type'		=> 	'display',
-				'label'		=> 	'<span class="dashicons dashicons-open-folder"></span> WP_Filesystem',
+				'label'		=> 	$this->plugin->dash_to_svg('<span class="dashicons dashicons-open-folder">').'</span> WP_Filesystem',
 				'default'	=>
 					'This system provides access to the web server files using FTP, FTPS, or SSH. '.
 					'These protocols create files and folders using your ftp user name (rather than the web '.

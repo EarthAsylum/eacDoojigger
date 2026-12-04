@@ -10,7 +10,7 @@ namespace EarthAsylumConsulting\Plugin;
  * @package		{eac}Doojigger\Traits
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1029.1
+ * @version		26.1201.1
  */
 
 trait eacDoojigger_admin_traits
@@ -149,23 +149,22 @@ trait eacDoojigger_admin_traits
 						"<div id='settings_info'>".
 
 						$this->getDocumentationLink(true,'/eacdoojigger',
-						"<span class='tooltip dashicons dashicons-editor-help button eac-logo-orange' title='{eac}Doojigger Documentation'></span>").
+						$this->dash_to_svg("<span class='tooltip dashicons dashicons-editor-help button eac-logo-orange' title='{eac}Doojigger Documentation'>",32)."</span>").
 						"&nbsp;&nbsp;&nbsp;".
 
 						sprintf('<a href="%s" title="%s">%s</a>',
 							"https://earthasylum.github.io/docs.eacDoojigger/",
 							'PHP Reference',
-							"<span class='tooltip dashicons dashicons-editor-code button eac-logo-orange' title='{eac}Doojigger PHP Reference'></span>"
+							$this->dash_to_svg("<span class='tooltip dashicons dashicons-editor-code button eac-logo-orange' title='{eac}Doojigger PHP Reference'>",32)."</span>"
 						).
 						"&nbsp;&nbsp;&nbsp;".
 
 						"<a href='".network_admin_url('/plugin-install.php?s=earthasylum&tab=search&type=term')."'>".
-						"<span class='tooltip dashicons dashicons-admin-plugins button eac-logo-orange' title='Plugins from EarthAsylum Consulting'></span></a>".
+						$this->dash_to_svg("<span class='tooltip dashicons dashicons-admin-plugins button eac-logo-orange' title='Plugins from EarthAsylum Consulting'>",32)."</span></a>".
 						"&nbsp;&nbsp;&nbsp;".
 
 						"<a href='https://earthasylum.com'>".
-						"<span class='tooltip dashicons dashicons-admin-site-alt3 button eac-logo-orange' title='About EarthAsylum Consulting'></span></a>".
-
+						$this->dash_to_svg("<span class='tooltip dashicons dashicons-admin-site-alt3 button eac-logo-orange' title='About EarthAsylum Consulting'>",32)."</span></a>".
 						"</div></div>";
 			}
 		);

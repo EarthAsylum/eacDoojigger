@@ -5,10 +5,10 @@ namespace EarthAsylumConsulting;
  * {eac}Doojigger functions - Common utility functions
  *
  * @category 	WordPress Plugin
- * @package 	{eac}Doojigger\Helpers\Functions
+ * @package 	{eac}Doojigger\Functions
  * @author 		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright 	Copyright 2026 EarthAsylum Consulting <www.EarthAsylum.com>
- * @version 	26.0916.1
+ * @version 	26.1203.1
  */
 
 /*
