@@ -99,6 +99,7 @@ abstract class abstract_core
 
 	/**
 	 * @var string Language name of this plugin, must match 'Text Domain' comment
+	 * @deprecated in v3.4.0
 	 */
 	public $PLUGIN_TEXTDOMAIN;
 
@@ -519,6 +520,8 @@ abstract class abstract_core
 			HOUR_IN_SECONDS * 12
 		);
 		$this->pluginData['RequestTime'] 		= WP_START_TIMESTAMP;
+		// deprecated in v3.4.0
+		$this->PLUGIN_TEXTDOMAIN = $this->pluginData['TextDomain'] ?? $this->className;
 	}
 
 
