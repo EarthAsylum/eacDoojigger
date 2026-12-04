@@ -12,7 +12,7 @@
  */
 
 defined( 'ABSPATH' ) or exit;
-use EarthAsylumConsulting\LogLevel;
+use EarthAsylumConsulting\Helpers\LogLevel;
 
 $fs = false;
 if ($this->isSettingsPage('debugging'))
