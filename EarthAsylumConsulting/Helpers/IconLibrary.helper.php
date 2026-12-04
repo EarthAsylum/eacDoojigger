@@ -4,7 +4,9 @@ namespace EarthAsylumConsulting\Helpers;
 /**
  * Manage custom earthasylum icons and mapping dashicons to WordPress svg icons
  *
- * @version 	26.1203.1
+ * 	use EarthAsylumConsulting\Helpers\IconLibrary;
+ *
+ * @version 	26.1204.1
  */
 
 enum icon: string
@@ -35,6 +37,7 @@ enum icon: string
 		return match ($this)
 		{
 			self::COG_WHEEL		=> __('Cog Wheel', 'eacdoojigger'),
+			default 			=> $this->value
 		};
 	}
 
@@ -56,16 +59,12 @@ enum icon: string
 		{
 			self::COG_WHEEL		=>
 				'<svg xmlns="http://w3.org" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">'
-				// Left curly brace {
 				. '<path d="M5.2 4.5c-1.1 0-1.6.6-1.6 1.7v3.4c0 .8-.4 1.3-1.2 1.5v1.8c.8.2 1.2.7 1.2 1.5v3.4c0 1.1.5 1.7 1.6 1.7h.8V18h-.5c-.4 0-.5-.2-.5-.5v-3.2c0-.9-.4-1.5-1.1-1.9.7-.4 1.1-1 1.1-1.9V7.3c0-.3.1-.5.5-.5H6V4.5h-.8z"/>'
-				// Slimmer 6-tooth cogwheel ring with larger hollow cutout (evenodd)
 				. '<path fill-rule="evenodd" clip-rule="evenodd" d="'
 				. 'M11.3 6.2h1.4l.25 1.45c.4.12.78.28 1.13.48l1.28-.75 1 1-.75 1.28c.2.35.36.73.48 1.13l1.45.25v1.4l-1.45.25c-.12.4-.28.78-.48 1.13l.75 1.28-1 1-1.28-.75c-.35.2-.73.36-1.13.48l-.25 1.45h-1.4l-.25-1.45c-.4-.12-.78-.28-1.13-.48l-1.28.75-1-1 .75-1.28c-.2-.35-.36-.73-.48-1.13L6.2 12.7v-1.4l1.45-.25c.12-.4.28-.78.48-1.13l-.75-1.28 1-1 1.28.75c.35-.2.73-.36 1.13-.48L11.3 6.2z'
 				. 'M12 8.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2z'
 				. '"/>'
-				// Sage green (#6e9882) center hub inside the cog
 				. '<path fill="#6e9882" d="M12 8.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2z"/>'
-				// Right curly brace }
 				. '<path d="M18.8 4.5H18v2.3h.5c.4 0 .5.2.5.5v3.2c0 .9.4 1.5 1.1 1.9-.7.4-1.1 1-1.1 1.9v3.2c0 .3-.1.5-.5.5H18v1.5h.8c1.1 0 1.6-.6 1.6-1.7v-3.4c0-.8.4-1.3 1.2-1.5v-1.8c-.8-.2-1.2-.7-1.2-1.5V6.2c0-1.1-.5-1.7-1.6-1.7z"/>'
 				. '</svg>',
 			default 			=> null
@@ -79,6 +78,7 @@ enum icon: string
 	{
 		return match ($this)
 		{
+			self::COG_WHEEL		=> ['dashicons-doojigger'],
 			default 			=> null,
 		};
 	}
@@ -86,7 +86,19 @@ enum icon: string
 
 class IconLibrary
 {
-	private static $is_supported = false;
+	private static $is_supported = null;
+
+	/**
+	 * check for icon library support
+	 */
+	public static function isSupported(): bool
+	{
+		if ( null ===  self::$is_supported ) {
+			self::register();
+		}
+		return self::$is_supported;
+	}
+
 
 	/**
 	 * register the collection and all icons
@@ -94,9 +106,7 @@ class IconLibrary
 	public static function register(): void
 	{
 		self::$is_supported = function_exists( 'wp_is_valid_icon_name' );
-
-		// only if supported (WP 7.2).
-		if ( ! self::$is_supported ) return;
+		if ( ! self::$is_supported ) return; // only if supported (WP 7.2).
 
 		// Register the collection.
 		wp_register_icon_collection(Icon::COLLECTION, [
@@ -115,6 +125,26 @@ class IconLibrary
 		}
 	}
 
+	/**
+	 * is a collection registered
+	 */
+	public static function is_collection($name): string|bool
+	{
+		if ( ! self::isSupported() ) return false;
+		$registry = \WP_Icon_Collections_Registry::get_instance();
+		return ( $registry->is_registered($name) ) ? $name : false;
+	}
+
+	/**
+	 * is an icon registered
+	 */
+	public static function is_icon($name): string|bool
+	{
+		if ( ! self::isSupported() ) return false;
+		$registry = \WP_Icons_Registry::get_instance();
+		return ( $registry->is_registered($name) ) ? $name : false;
+	}
+
 
 	/**
 	 * get a manifest of all icons (like WP icon-library-manifest.php)
@@ -122,14 +152,15 @@ class IconLibrary
 	public static function manifest(): array
 	{
 		$manifest = [];
+		if ( ! self::isSupported() ) return $manifest;
 		foreach (Icon::cases() as $icon) {
-			$manifest[$icon->value] = [
+			$manifest[$icon->value] = array_filter([
 				'label'     	=> $icon->label(),
 				'content' 		=> $icon->content(),
 				'filePath' 		=> $icon->file(),
 				'collections' 	=> [ Icon::COLLECTION ],
 				'dashicons' 	=> $icon->dashicons(),
-			];
+			]);
 		}
 		return $manifest;
 	}
@@ -145,8 +176,7 @@ class IconLibrary
 	{
 		static $dashicon_map = null;
 
-		// only if supported (WP 7.2).
-		if ( ! self::$is_supported ) return $dashName;
+		if ( ! self::isSupported() ) return $dashName;
 
 		$dashSearch = ($dashName && ! str_starts_with($dashName,'dashicons-'))
 			? 'dashicons-'.$dashName : $dashName;
@@ -200,9 +230,7 @@ class IconLibrary
 	 */
 	public static function dash_to_svg_exists(string $dashName): bool
 	{
-		// only if supported (WP 7.2).
-		if ( ! self::$is_supported ) return false;
-
+		if ( ! self::isSupported() ) return false;
 		return ( self::dash_to_svg_map($dashName) != $dashName );
 	}
 
@@ -223,7 +251,7 @@ class IconLibrary
 	public static function dash_to_svg( string $span_tag, int $size = 20 ): string
 	{
 		// only if supported (WP 7.2) and passing a dashicon span.
-		if ( ! self::$is_supported || false === strpos( $span_tag, 'dashicons-' ) ) {
+		if ( ! self::isSupported() || false === strpos( $span_tag, 'dashicons-' ) ) {
 			return $span_tag;
 		}
 

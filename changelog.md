@@ -1,6 +1,6 @@
 ### Changelog
 
-#### Version 3.4.0 – December 3, 2026
+#### Version 3.4.0 – December 4, 2026
 
 +	Compatible with WordPress 7.2.
 +	Updated WordPress Requires at least to 5.9.

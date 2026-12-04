@@ -2,7 +2,7 @@
 Plugin URI:             https://eacDoojigger.earthasylum.com/
 Author:             	[EarthAsylum Consulting](https://www.earthasylum.com)
 Stable tag:             3.4.0
-Last Updated:           03-Dec-2026
+Last Updated:           04-Dec-2026
 Requires at least:      5.9
 Tested up to:           7.2
 Requires PHP:           8.2
@@ -467,7 +467,7 @@ See: [EarthAsylum Consulting EULA](https://eacDoojigger.earthasylum.com/end-user
 
 == Changelog ==
 
-= Version 3.4.0 – December 3, 2026 =
+= Version 3.4.0 – December 4, 2026 =
 
 +	Compatible with WordPress 7.2.
 +	Updated WordPress Requires at least to 5.9.

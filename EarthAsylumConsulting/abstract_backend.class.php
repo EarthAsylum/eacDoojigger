@@ -13,7 +13,7 @@ use EarthAsylumConsulting\Helpers\ {
  * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1203.1
+ * @version		26.1204.1
  * @link		https://eacDoojigger.earthasylum.com/
  * @see 		https://eacDoojigger.earthasylum.com/phpdoc/
  * @used-by		\EarthAsylumConsulting\abstract_context
@@ -28,7 +28,7 @@ abstract class abstract_backend extends abstract_core
 	use \EarthAsylumConsulting\Traits\version_compare;
 
 	/**
-	 * @trait methods for codemirrir & wp_editor
+	 * @trait methods for codemirror & wp_editor
 	 */
 	use \EarthAsylumConsulting\Traits\code_editor;
 
@@ -1175,9 +1175,8 @@ abstract class abstract_backend extends abstract_core
 			if ( in_array('Main Sidebar',$optionsArray) )
 			{
 				$displayIcon = 'dashicons-admin-plugins';
-				if (str_starts_with(__NAMESPACE__,'EarthAsylumConsulting')
-				&& function_exists('wp_is_valid_icon_name')
-				&& wp_is_valid_icon_name( 'earthasylum/cogwheel' ) ) {
+				if (str_starts_with(static::class,__NAMESPACE__)
+				&& 	IconLibrary::is_icon( 'earthasylum/cogwheel' ) ) {
 					$displayIcon = 'earthasylum/cogwheel';
 					$displayName = str_replace('{eac}','',$displayName);
 				}
@@ -1321,7 +1320,7 @@ abstract class abstract_backend extends abstract_core
 					if ($this->className != 'eacDoojigger')
 					{
 						$this->addPluginSidebarLink(
-							$this->dash_to_svg("<span class='dashicons dashicons-admin-plugins eac-gray'>")."</span>".
+							$this->dash_to_svg("<span class='dashicons dashicons-doojigger dashicons-admin-plugins eac-gray'>")."</span>".
 							"<span class='eac-logo-orange'>{<span class='eac-logo-green'>eac</span>}Doojigger</span>",
 							"https://eacdoojigger.earthasylum.com/",
 							"This plugin is an {eac}Doojigger Derivative"

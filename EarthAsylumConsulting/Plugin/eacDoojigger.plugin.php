@@ -1,5 +1,7 @@
 <?php
 namespace EarthAsylumConsulting\Plugin;
+
+use EarthAsylumConsulting\Helpers\IconLibrary;
 require "eacDoojigger.trait.php";
 
 /**
@@ -137,9 +139,6 @@ class eacDoojigger extends \EarthAsylumConsulting\abstract_context
 		$this->add_action('log_debug',					array($this,'logDebug'),10,3);
 		$this->add_action('log_always',					array($this,'logAlways'),10,3);
 
-		// custom icon(s) (even on frontend when admin is logged in)
-		add_action( 'init', ['\EarthAsylumConsulting\Helpers\IconLibrary','register']);
-
 		if (! is_admin() )
 		{
 			if ($this->is_option('optimize_options','style')) {
@@ -242,13 +241,13 @@ class eacDoojigger extends \EarthAsylumConsulting\abstract_context
 	 */
 	public function set_admin_bar_menu($admin_bar)
 	{
-		$icon = ( function_exists( 'wp_is_valid_icon_name' ) && wp_is_valid_icon_name( 'earthasylum/cogwheel' ) );
+		$icon = ( IconLibrary::is_icon( 'earthasylum/cogwheel' ) );
 		$admin_bar->add_menu(
 			[
 				'id'     	=> $this->className,
 				'parent' 	=> 'top-secondary',
-				'title' 	=> (!$icon) ? '{eac}' : '',
-				'icon'		=> ($icon) ? 'earthasylum/cogwheel' : '',
+				'title' 	=> ($icon) ? '' : '{eac}',
+				'icon'		=> ($icon) ? $icon : '',
 				'href'		=> $this->getSettingsURL(true),
 			]
 		);
