@@ -17,7 +17,7 @@ if (! class_exists(__NAMESPACE__.'\security_ra_extension', false) )
 		/**
 		 * @var string extension version
 		 */
-		const VERSION 			= '26.1115.1';
+		const VERSION 			= '26.1204.1';
 
 		/**
 		 * @var string alias
@@ -624,7 +624,7 @@ if (! class_exists(__NAMESPACE__.'\security_ra_extension', false) )
 			else
 			{
 				$message = sprintf(
-					__("Request denied; Risk assessment score: %d/%d",$this->plugin->PLUGIN_TEXTDOMAIN),
+					__("Request denied; Risk assessment score: %d/%d",'eacDoojigger'),
 					$data['RiskAssessmentScore'], $data['RiskAssessmentLimit']
 				);
 				header_remove();

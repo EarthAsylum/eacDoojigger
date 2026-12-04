@@ -37,8 +37,8 @@ enum icon: string
 	{
 		return match ($this)
 		{
-			self::COG_WHEEL		=> __('Cog Wheel', 'eacdoojigger'),
-			self::COG_WHEEL		=> __('Heart Outline', 'eacdoojigger'),
+			self::COG_WHEEL		=> __('Cog Wheel', 'eacDoojigger'),
+			self::COG_WHEEL		=> __('Heart Outline', 'eacDoojigger'),
 			default 			=> $this->value
 		};
 	}
@@ -117,8 +117,8 @@ class IconLibrary
 
 		// Register the collection.
 		wp_register_icon_collection(Icon::COLLECTION, [
-			'label'  			=> __( 'EarthAsylum Icons', 'eacdoojigger' ),
-			'description'		=> __( 'EarthAsylum Administrator icons', 'eacdoojigger' ),
+			'label'  			=> __( 'EarthAsylum Icons', 'eacDoojigger' ),
+			'description'		=> __( 'EarthAsylum Administrator icons', 'eacDoojigger' ),
 			'public' 			=> false, // Keeps it out of the block editor Icon picker & REST API (WP 7.2+).
 		]);
 

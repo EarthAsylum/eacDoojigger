@@ -19,7 +19,7 @@ if (! class_exists(__NAMESPACE__.'\session_extension', false) )
 		/**
 		 * @var string extension version
 		 */
-		const 	VERSION	= '26.0904.1';
+		const 	VERSION	= '26.1204.1';
 
 		/**
 		 * @var string supported session managers
@@ -306,7 +306,7 @@ if (! class_exists(__NAMESPACE__.'\session_extension', false) )
 					$this->set_cookie( $this->session_cookie, $this->session_id, $this->get_session_expiration(), [/* default options */],
 						[
 							'category' => 'necessary',
-							'function' => __( '%s sets this cookie to store a unique session ID', $this->plugin->PLUGIN_TEXTDOMAIN )
+							'function' => __( '%s sets this cookie to store a unique session ID', 'eacDoojigger' )
 						]
 					);
 					break;

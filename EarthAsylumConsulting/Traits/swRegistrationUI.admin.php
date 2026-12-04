@@ -8,7 +8,7 @@ namespace EarthAsylumConsulting\Traits;
  * @package		{eac}Doojigger\Traits
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
- * @version 	26.0828.1
+ * @version 	26.1204.1
  */
 
 trait swRegistrationUI
@@ -458,7 +458,7 @@ trait swRegistrationUI
 			$expires = $registry->registration->registry_expires.' 23:59:59';
 			$expires = date_create($expires,timezone_open($registry->registrar->timezone ?? 'UTC'));
 			$expires = $expires->setTimeZone(wp_timezone())->format($this->plugin->date_time_format.' (T)');
-			$expires = ' '.sprintf(__('with an expiration of %s.', $this->plugin->PLUGIN_TEXTDOMAIN),$expires);
+			$expires = ' '.sprintf(__('with an expiration of %s.', 'eacDoojigger'),$expires);
 		} else {
 			$expires = '.';
 		}
@@ -474,7 +474,7 @@ trait swRegistrationUI
 		);
 
 		// "<plugin title> is currently <status> with an expiration of <expiration date/time>"
-		$notice = sprintf(__($notice, $this->plugin->PLUGIN_TEXTDOMAIN),
+		$notice = sprintf($notice,
 			'<em>'.$this->plugin->pluginHeader('Title').'</em>', $status, $expires, $registrationLink );
 
 		// display notice on admin pages

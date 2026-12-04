@@ -23,7 +23,7 @@ class eacDoojigger_registration extends \EarthAsylumConsulting\abstract_extensio
 	/**
 	 * @var string extension version
 	 */
-	const VERSION		= '26.0904.1';
+	const VERSION		= '26.1204.1';
 
 	/**
 	 * @var ALIAS constant ($this->Registration->...)
@@ -110,7 +110,7 @@ class eacDoojigger_registration extends \EarthAsylumConsulting\abstract_extensio
 			$this->add_filter('unregistered_notice', function($notice)
 				{
 					$notice .= "<br/>".
-					__("Note: derivative plugins and other features may be non-functional until registered.", $this->plugin->PLUGIN_TEXTDOMAIN);
+					__("Note: derivative plugins and other features may be non-functional until registered.", 'eacDoojigger');
 					return $notice;
 				}
 			);
