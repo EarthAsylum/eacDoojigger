@@ -1,6 +1,6 @@
 /**
  * {eac}Doojigger for WordPress - Administrator options screen stylesheet
- * @version 26.1203.1
+ * @version 26.1206.1
  */
 
 /*
@@ -113,21 +113,18 @@ details.settings-grid-head summary > * {display: inline;}
 
 /* svg/dash icons */
 span.svg-icons,
-span.dashicons {
-	display: inline-block;
+span.dashicons,
+span.dash-to-svg {
+	display: inline-flex;
 	vertical-align: middle;
 	text-decoration: none;
 	padding: 0 2px;
-	max-width: 2.25em;
-	max-height: 2.25em;
 }
 a.button span.dashicons {vertical-align: top !important;}
 
 /* [tooltip] (either help or info) icon */
 .settings-tooltip.svg-icons-editor-help,
-.settings-tooltip.svg-icons-info-outline,
-.settings-tooltip.dashicons-editor-help,
-.settings-tooltip.dashicons-info-outline {
+.settings-tooltip.dashicons-editor-help {
 	position: absolute; top: 2px; left: unset;
 	visibility: hidden; overflow: hidden;
 	font-size: 1.46em;
@@ -137,9 +134,7 @@ a.button span.dashicons {vertical-align: top !important;}
 }
 /* network sharing */
 .settings-tooltip.svg-icons-networking,
-.settings-tooltip.svg-icons-share-alt,
-.settings-tooltip.dashicons-networking,
-.settings-tooltip.dashicons-share-alt {
+.settings-tooltip.dashicons-networking {
 	position: absolute; top: 2px; right: 2px;
 	visibility: hidden; overflow: hidden;
 	font-size: 1.36em;
@@ -147,6 +142,8 @@ a.button span.dashicons {vertical-align: top !important;}
 	opacity: .5;
 	max-width: 1.25em;
 }
+/* hide the tootip content */
+.settings-tooltip span.tooltip {display: none;}
 
 /* -- handled in tooltip js --
 .settings-tooltip.dashicons:before {visibility: visible;}
@@ -165,7 +162,7 @@ a.button span.dashicons {vertical-align: top !important;}
 	border-left: 4px solid  var(--eac-admin-highlight);
 	box-shadow: 1px 1px 10px var(--eac-wp-medium-gray);
 }
-.ui-tooltip svg {display: none;}
+.ui-tooltip .dash-to-svg {display: none;}
 
 /* [title] */
 .settings-grid-item blockquote {
@@ -403,9 +400,7 @@ table#settings_system_info tbody td {min-width: 12em;}
 	.settings-grid-item {padding-top: 0;}
 	.settings-grid-item-label {padding: .5em;}
 	.settings-tooltip.svg-icons-editor-help,
-	.settings-tooltip.svg-icons-info-outline,
-	.settings-tooltip.dashicons-editor-help,
-	.settings-tooltip.dashicons-info-outline {right: 0;}
+	.settings-tooltip.dashicons-editor-help {right: 0;}
 	#wpadminbar {position: fixed;}
 }
 

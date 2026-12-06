@@ -6,7 +6,7 @@ namespace EarthAsylumConsulting\Helpers;
  *
  * 	use EarthAsylumConsulting\Helpers\IconLibrary;
  *
- * @version 	26.1204.1
+ * @version 	26.1206.1
  */
 
 enum icon: string
@@ -14,8 +14,10 @@ enum icon: string
 	/**
 	 * enumerated icons
 	 */
-	case COG_WHEEL				= 'cogwheel';
+	case COGWHEEL				= 'cogwheel';
 	case HEART					= 'heart';
+	case PEACE 					= 'peace';
+	case SMILEY 				= 'smiley';
 
 	/**
 	 * the collection name used for all icons
@@ -31,20 +33,22 @@ enum icon: string
 	}
 
 	/**
-	 * get the label for this icon
+	 * get the label for this icon.
 	 */
 	public function label(): string
 	{
 		return match ($this)
 		{
-			self::COG_WHEEL		=> __('Cog Wheel', 'eacDoojigger'),
-			self::COG_WHEEL		=> __('Heart Outline', 'eacDoojigger'),
+			self::COGWHEEL		=> __('Cog Wheel', 'eacDoojigger'),
+			self::HEART			=> __('Heart Outline', 'eacDoojigger'),
+			self::PEACE			=> __('Peace Sign', 'eacDoojigger'),
+			self::SMILEY		=> __('Smiley Face Symbol', 'eacDoojigger'),
 			default 			=> $this->value
 		};
 	}
 
 	/**
-	 * get the file path for this icon (or null)
+	 * get the file path for this icon (or null).
 	 */
 	public function file(): ?string
 	{
@@ -53,13 +57,13 @@ enum icon: string
 	}
 
 	/**
-	 * get the inline content for this icon (or null)
+	 * get the svg inline content for this icon (or null).
 	 */
 	public function content(): ?string
 	{
 		return match($this)
 		{
-			self::COG_WHEEL		=>
+			self::COGWHEEL		=>
 				'<svg xmlns="http://w3.org" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">'
 				. '<path d="M5.2 4.5c-1.1 0-1.6.6-1.6 1.7v3.4c0 .8-.4 1.3-1.2 1.5v1.8c.8.2 1.2.7 1.2 1.5v3.4c0 1.1.5 1.7 1.6 1.7h.8V18h-.5c-.4 0-.5-.2-.5-.5v-3.2c0-.9-.4-1.5-1.1-1.9.7-.4 1.1-1 1.1-1.9V7.3c0-.3.1-.5.5-.5H6V4.5h-.8z"/>'
 				. '<path fill-rule="evenodd" clip-rule="evenodd" d="'
@@ -78,14 +82,34 @@ enum icon: string
 	}
 
 	/**
-	 * get the dashicons if this icon replaces
+	 * get the symbol (not-svg) inline content for this icon (or null).
+	 * symbols are not registered and may not be compatible in all cases.
+	 */
+	public function symbol(): ?string
+	{
+		return match($this)
+		{
+			self::PEACE 		=>
+				'<span class="%2$s" style="font-size: %1$spx; width: 1ch; height: 1ch;">&#9774;</span>',
+			self::SMILEY 		=>
+				'<span class="%2$s" style="font-size: %1$spx; width: 1ch; height: 1ch;">&#9786;</span>',
+			default 			=> null
+		};
+	}
+
+	/**
+	 * get the dashicons if this icon replaces it.
+	 * fictitious dashicons (-mock-) can be used before the existent dashicons:
+	 * 	<span class='dashicons dashicons-mock-doojigger dashicons-admin-plugins'>
 	 */
 	public function dashicons(): ?array
 	{
 		return match ($this)
 		{
-			self::COG_WHEEL		=> ['dashicons-doojigger'],
+			self::COGWHEEL		=> ['dashicons-mock-doojigger'],
 			self::HEART			=> ['dashicons-heart'],
+			self::PEACE			=> ['dashicons-mock-peace'],
+			self::SMILEY		=> ['dashicons-smiley'],
 			default 			=> null,
 		};
 	}
@@ -124,6 +148,7 @@ class IconLibrary
 
 		// Register icons for the collection.
 		foreach (Icon::cases() as $icon) {
+			if ($icon->symbol()) continue;
 			wp_register_icon($icon->slug(), array_filter([
 				'label'     	=> $icon->label(),
 				'content' 		=> $icon->content(),
@@ -131,6 +156,7 @@ class IconLibrary
 			]));
 		}
 	}
+
 
 	/**
 	 * is a collection registered
@@ -141,6 +167,7 @@ class IconLibrary
 		$registry = \WP_Icon_Collections_Registry::get_instance();
 		return ( $registry->is_registered($name) ) ? $name : false;
 	}
+
 
 	/**
 	 * is an icon registered
@@ -154,20 +181,58 @@ class IconLibrary
 
 
 	/**
-	 * get a manifest of all icons (like WP icon-library-manifest.php)
+	 * is a symbol available
+	 */
+	public static function is_symbol(string $name): bool
+	{
+		foreach (Icon::cases() as $icon) {
+			if ($icon->slug() == $name) {
+				return (bool)$icon->symbol();
+			}
+		}
+		return false;
+	}
+
+
+	/**
+	 * get an icon or symbol (like wp_get_icon)
+	 */
+	public static function get_icon(string $name, array $args = array() ): string
+	{
+		if ( self::is_icon($name) ) {
+			return wp_get_icon($name, $args);
+		}
+		foreach (Icon::cases() as $icon) {
+			if ($icon->slug() == $name) {
+				if ($content = $icon->symbol()) {
+					return sprintf($content, $args['size'] ?? 20, $args['class'] ?? 'dash-to-svg');
+				}
+				break;
+			}
+		}
+		return '';
+	}
+
+
+	/**
+	 * get a manifest of all icons/symbols (like WP icon-library-manifest.php)
 	 */
 	public static function manifest(): array
 	{
-		$manifest = [];
+		static $manifest = [];
+
 		if ( ! self::isSupported() ) return $manifest;
-		foreach (Icon::cases() as $icon) {
-			$manifest[$icon->value] = array_filter([
-				'label'     	=> $icon->label(),
-				'content' 		=> $icon->content(),
-				'filePath' 		=> $icon->file(),
-				'collections' 	=> [ Icon::COLLECTION ],
-				'dashicons' 	=> $icon->dashicons(),
-			]);
+
+		if (empty($manifest)) {
+			foreach (Icon::cases() as $icon) {
+				$manifest[$icon->value] = array_filter([
+					'label'     	=> $icon->label(),
+					'content' 		=> $icon->content(),
+					'filePath' 		=> $icon->file(),
+					'collections' 	=> [ Icon::COLLECTION ],
+					'dashicons' 	=> $icon->dashicons(),
+				]);
+			}
 		}
 		return $manifest;
 	}
@@ -192,14 +257,14 @@ class IconLibrary
 		if ( ! is_array($dashicon_map) )
 		{
 			// missing or preferred icon map
-			$dashicon_map  = array(
+			$dashicon_map  = apply_filters('iconlibrary_dashicons_map', array(
 				'dashicons-plugins-checked'	=> 'core-admin/plugins',
 				'dashicons-networking'		=> 'core-admin/sites',
 				'dashicons-admin-network'	=> 'core-admin/key',
 				'dashicons-share-alt'		=> 'core-admin/share',
 				'dashicons-shortcode'		=> 'core-admin/code',
-				'dashicons-vault'			=> 'core-admin/receipt', // eacSoftwareRegistry
-			);
+				'dashicons-rest-api'		=> 'core-admin/rss',
+			));
 
 			$wpmanifest = [];
 			$manifest_path = ABSPATH . WPINC . '/assets/icon-library-manifest.php';
@@ -231,7 +296,7 @@ class IconLibrary
 
 
 	/**
-	 * does a svg icon exists for a dashicon
+	 * Does a svg icon exists for a dashicon
 	 *
 	 * @param string $dashName 'dashicons-*'
 	 */
@@ -246,13 +311,13 @@ class IconLibrary
 	 * Replaces dashicon classes on opening <span> tags with an inline SVG icon
 	 * while keeping all other attributes (style, title, etc.) and inner content.
 	 *
-	 * @example ash_to_svg("<span class='dashicons dashicons-icon'>");
+	 * @example dash_to_svg("<span class='dashicons dashicons-icon'>");
 	 * 							=	<span class='svg-icons svg-icons-icon'><svg...>
 	 *
 	 * @see https://wordpress.github.io/gutenberg/?path=/story/icons-icon--library
 	 *
 	 * @param string $span_tag opening <span> tag containing dashicon.
-	 * @param int $size icon size
+	 * @param int $size icon size (20)
 	 * @return string Updated span tag with svg icon
 	 */
 	public static function dash_to_svg( string $span_tag, int $size = 20 ): string
@@ -287,9 +352,9 @@ class IconLibrary
 
 			if ( null === $matched_icon ) return $opening_tag;
 
-			$svg = wp_get_icon( $matched_icon, [
+			$svg = self::get_icon( $matched_icon, [
 				'size'  => $size,
-				'class' => 'dashicon-svg',
+				'class' => 'dash-to-svg',
 			]);
 
 			if ( empty($svg) ) return $opening_tag;

@@ -1,14 +1,15 @@
 ### Changelog
 
-#### Version 3.4.0 – December 4, 2026
+#### Version 3.4.0 – December 6, 2026
 
 +	Compatible with WordPress 7.2.
 +	Updated WordPress Requires at least to 5.9.
 +	Using WordPress icon library to replace dashicons.
 	+	New `IconLibrary` helper.
-	+	Admin `dash_to_svg()` converts `<span class='dashicons'>` to `<span class='svg-icons'><svg>`.
-	+	Admin `dash_to_svg_map()` loads icon map from WP icon-library-manifest.php.
-	+	Admin `dash_to_svg_exists($dashicon)` to check existence of svg icon.
+	+	`dash_to_svg()` converts `<span class='dashicons'>` to `<span class='svg-icons'><svg>`.
+	+	`dash_to_svg_map()` loads icon map from WP icon-library-manifest.php.
+	+	`dash_to_svg_exists($dashicon)` to check existence of svg icon.
+	+	`iconlibrary_dashicons_map` filter to map dashicons to WP icon slug.
 	+	Stylesheet changes for icons.
 +	Added needed tags for `<svg>` to internal `wp_kses()` function.
 +	Changes effecting field info/tooltips required for new (WP 7.2) `wp_kses()`.

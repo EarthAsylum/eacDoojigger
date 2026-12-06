@@ -13,7 +13,7 @@ use EarthAsylumConsulting\Helpers\ {
  * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1204.1
+ * @version		26.1206.1
  * @link		https://eacDoojigger.earthasylum.com/
  * @see 		https://eacDoojigger.earthasylum.com/phpdoc/
  * @used-by		\EarthAsylumConsulting\abstract_context
@@ -1320,7 +1320,7 @@ abstract class abstract_backend extends abstract_core
 					if ($this->className != 'eacDoojigger')
 					{
 						$this->addPluginSidebarLink(
-							$this->dash_to_svg("<span class='dashicons dashicons-doojigger dashicons-admin-plugins eac-gray'>")."</span>".
+							$this->dash_to_svg("<span class='dashicons dashicons-mock-doojigger dashicons-admin-plugins eac-gray'>")."</span>".
 							"<span class='eac-logo-orange'>{<span class='eac-logo-green'>eac</span>}Doojigger</span>",
 							"https://eacdoojigger.earthasylum.com/",
 							"This plugin is an {eac}Doojigger Derivative"
@@ -2551,7 +2551,7 @@ abstract class abstract_backend extends abstract_core
 			if (is_string($optionData['tooltip']) && !empty($optionData['tooltip']))
 			{
 				echo "\n\t\t".$this->dash_to_svg("<span class='settings-tooltip dashicons dashicons-editor-help' style='margin-left: -1.35em;' title=\"".trim(strip_tags($displayName))."\">").
-					 $optionData['tooltip']."</span>";
+					 '<span class="tooltip">'.$optionData['tooltip']."</span></span>";
 			}
 			$optionData['attributes']['onclick'] = "eacDoojigger.toggle_settings('{$groupClass}',this.firstElementChild.checked);";
 			$this->options_settings_page_field($optionKey, $optionData, $optionValue);
@@ -2642,7 +2642,7 @@ abstract class abstract_backend extends abstract_core
 		if (is_string($optionMeta['tooltip']) && !empty($optionMeta['tooltip']))
 		{
 			echo "\n\t\t".$this->dash_to_svg("<span class='settings-tooltip dashicons dashicons-editor-help' title=\"".trim(strip_tags($displayName))."\">").
-				 $optionMeta['tooltip']."</span>";
+				 '<span class="tooltip">'.$optionMeta['tooltip']."</span></span>";
 		}
 
 		echo "\n\t</div>\n";
@@ -2784,7 +2784,7 @@ abstract class abstract_backend extends abstract_core
 			if (isset($networkTitle))
 			{
 				$optionMeta['after'] .= $this->dash_to_svg("<span class='settings-tooltip dashicons dashicons-networking' ".
-										"title='MultiSite Enabled'>")."{$networkTitle}</span>";
+										"title='MultiSite Enabled'>")."'<span class='tooltip'>{$networkTitle}</span>";
 			}
 		}
 
@@ -3199,7 +3199,7 @@ abstract class abstract_backend extends abstract_core
 		wp_enqueue_style( $styleId,
 			plugins_url( 'eacDoojigger/assets/css/admin-options.css' ),
 			[],
-			EACDOOJIGGER_VERSION
+			EACDOOJIGGER_VERSION.'.2'
 		);
 		wp_add_inline_style( $styleId, $this->options_settings_page_admin_style() );
 
@@ -3288,7 +3288,7 @@ abstract class abstract_backend extends abstract_core
 			});
 			// make tooltip icon visible
 			document.head.appendChild( document.createElement("style") )
-					.innerHTML = ".settings-tooltip.dashicons::before,.settings-tooltip.svg-icons svg { visibility: visible; }";
+					.innerHTML = ".settings-tooltip.dashicons::before,.settings-tooltip.svg-icons .dash-to-svg { visibility: visible; }";
 			// for other pages/sections/fields
 			$( 'abbr,.tooltip.dashicons,.tooltip.svg-icons,[data-tooltip]:not(.settings-tooltip)' ).tooltip({
 				content: function() {
@@ -3332,14 +3332,14 @@ abstract class abstract_backend extends abstract_core
 	 * @param string $dashName 'dashicons-*',
 	 * @return the matched svg icon name or the original $dashName, or the icon map array
 	 */
-	protected function dash_to_svg_map(?string $dashName = null)
+	public function dash_to_svg_map(?string $dashName = null)
 	{
 		return IconLibrary::dash_to_svg_map($dashName);
 	}
 
 
 	/**
-	 * does a svg icon exists for a dashicon
+	 * Does a svg icon exists for a dashicon
 	 *
 	 * @param string $dashName 'dashicons-*'
 	 */

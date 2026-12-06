@@ -2,7 +2,7 @@
 Plugin URI:             https://eacDoojigger.earthasylum.com/
 Author:             	[EarthAsylum Consulting](https://www.earthasylum.com)
 Stable tag:             3.4.0
-Last Updated:           04-Dec-2026
+Last Updated:           06-Dec-2026
 Requires at least:      5.9
 Tested up to:           7.2
 Requires PHP:           8.2
@@ -467,15 +467,16 @@ See: [EarthAsylum Consulting EULA](https://eacDoojigger.earthasylum.com/end-user
 
 == Changelog ==
 
-= Version 3.4.0 – December 4, 2026 =
+= Version 3.4.0 – December 6, 2026 =
 
 +	Compatible with WordPress 7.2.
 +	Updated WordPress Requires at least to 5.9.
 +	Using WordPress icon library to replace dashicons.
 	+	New `IconLibrary` helper.
-	+	Admin `dash_to_svg()` converts `<span class='dashicons'>` to `<span class='svg-icons'><svg>`.
-	+	Admin `dash_to_svg_map()` loads icon map from WP icon-library-manifest.php.
-	+	Admin `dash_to_svg_exists($dashicon)` to check existence of svg icon.
+	+	`dash_to_svg()` converts `<span class='dashicons'>` to `<span class='svg-icons'><svg>`.
+	+	`dash_to_svg_map()` loads icon map from WP icon-library-manifest.php.
+	+	`dash_to_svg_exists($dashicon)` to check existence of svg icon.
+	+	`iconlibrary_dashicons_map` filter to map dashicons to WP icon slug.
 	+	Stylesheet changes for icons.
 +	Added needed tags for `<svg>` to internal `wp_kses()` function.
 +	Changes effecting field info/tooltips required for new (WP 7.2) `wp_kses()`.
