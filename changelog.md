@@ -1,5 +1,11 @@
 ### Changelog
 
+#### Version 3.4.1 – December 12, 2026
+
++	Fixed critical error using wpconfig_editor in abstract_backend.
++   Updated wpconfig-transformer to v1.4.8
++	Adjust settings page tab formatting.
+
 #### Version 3.4.0 – December 6, 2026
 
 +	Compatible with WordPress 7.2.

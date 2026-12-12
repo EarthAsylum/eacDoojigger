@@ -1,8 +1,8 @@
 === EarthAsylum Consulting {eac}Doojigger for WordPress ===
 Plugin URI:             https://eacDoojigger.earthasylum.com/
 Author:             	[EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:             3.4.0
-Last Updated:           06-Dec-2026
+Stable tag:             3.4.1
+Last Updated:           12-Dec-2026
 Requires at least:      5.9
 Tested up to:           7.2
 Requires PHP:           8.2
@@ -185,7 +185,7 @@ From there, your code only needs to handle your actual requirements — the Word
 >   See [instructions and examples](https://eacdoojigger.earthasylum.com/derivatives/) (found in the *[Extras]/Plugins/* folder).
 
 
-= *Doolollys* - Custom Doojigger Extensions =
+= *Doolollys* - Custom Drop-in Doojigger Extensions =
 
 An extension is a PHP class that adds functionality to the base plugin — as simple or complex as you need.
 
@@ -198,9 +198,9 @@ An extension is a PHP class that adds functionality to the base plugin — as si
 >   See [instructions and examples](https://eacdoojigger.earthasylum.com/extensions/) (found in the *[Extras]/Extensions/* folder).
 
 
-= *Doohickeys* - Custom Extension Plugins =
+= *Doohickeys* - Custom Standalone Extension Plugins =
 
-Adding extensions directly into {eac}Doojigger's `Extensions` folder works, but an upgrade or re-install can overwrite them. To avoid that, package extensions as their own plugin instead — it responds to a filter from the base plugin telling it where to load additional extensions, and lives in its own plugin folder, safe from being overwritten.
+Adding extensions directly into {eac}Doojigger's `Extensions` folder works, but an upgrade or re-install can overwrite them. To avoid that, package Doolollys as their own plugin instead — it responds to a filter from the base plugin telling it where to load additional extensions, and lives in its own plugin folder, safe from being overwritten.
 
 Extension plugins built this way can also provide automatic updates, by using the `plugin_update` trait.
 
@@ -266,15 +266,15 @@ _doojigger_ (n)
 
 _doololly_ (n)
 1. Any nameless small object, typically some form of gadget.
-2. *An extension added to a Doojigger plugin*
+2. *A drop-in module added to a Doojigger plugin*
 
 _doohickey_ (n)
 1. A thing (used in a vague way to refer to something whose name one does not know or cannot recall).
-2. *A Doololly packaged as its own standalone plugin*
+2. *A Doololly packaged as its own standalone add-on plugin*
 
 _doodad_ (n)
 1. Something, especially a small device or part, whose name is unknown or forgotten.
-2. *A shared helper or trait included with a Doojigger*
+2. *A shared helper or trait included with a Doojigger or Doololly*
 
 ---
 
@@ -441,7 +441,7 @@ Thank you!
 
 == Upgrade Notice ==
 
-= 3.4.0 =
+= 3.4 =
 
 Required for WordPress 7.2 (Admin screen layout compatibility).
 
@@ -466,6 +466,12 @@ See: [EarthAsylum Consulting EULA](https://eacDoojigger.earthasylum.com/end-user
 
 
 == Changelog ==
+
+= Version 3.4.1 – December 12, 2026 =
+
++	Fixed critical error using wpconfig_editor in abstract_backend.
++   Updated wpconfig-transformer to v1.4.8
++	Adjust settings page tab formatting.
 
 = Version 3.4.0 – December 6, 2026 =
 

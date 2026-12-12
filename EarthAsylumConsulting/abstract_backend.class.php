@@ -3,7 +3,7 @@ namespace EarthAsylumConsulting;
 
 use EarthAsylumConsulting\Helpers\ {
 	IconLibrary,
-	wp_config_editor
+	wpconfig_editor
 };
 
 /**
@@ -13,7 +13,7 @@ use EarthAsylumConsulting\Helpers\ {
  * @package		{eac}Doojigger
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1206.1
+ * @version		26.1212.1
  * @link		https://eacDoojigger.earthasylum.com/
  * @see 		https://eacDoojigger.earthasylum.com/phpdoc/
  * @used-by		\EarthAsylumConsulting\abstract_context
@@ -805,6 +805,8 @@ abstract class abstract_backend extends abstract_core
 			$admin_colors['base'] 		= array_shift($colors);	// 1st color
 			$admin_colors['notify'] 	= array_pop($colors); 	// 4th or 3rd color
 			$admin_colors['highlight']	= array_pop($colors);	// 3rd or 2nd color
+			$admin_colors['darker'] 	=						// darken base color
+					$this->modifyColor($admin_colors['base'],-0.10);
 			$admin_colors['icon'] 		= $colors[0] ??			// remaining color or
 					$this->modifyColor($admin_colors['base'],-0.10);	// darken base
 			$admin_colors['subtle'] 	=						// lighten icon color
@@ -3199,7 +3201,7 @@ abstract class abstract_backend extends abstract_core
 		wp_enqueue_style( $styleId,
 			plugins_url( 'eacDoojigger/assets/css/admin-options.css' ),
 			[],
-			EACDOOJIGGER_VERSION.'.2'
+			EACDOOJIGGER_VERSION
 		);
 		wp_add_inline_style( $styleId, $this->options_settings_page_admin_style() );
 
